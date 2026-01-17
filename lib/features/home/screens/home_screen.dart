@@ -43,7 +43,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      appBar: _isSearchActive ? _buildSearchAppBar(context) : _buildDefaultAppBar(context),
+      appBar: _isSearchActive
+          ? _buildSearchAppBar(context)
+          : _buildDefaultAppBar(context),
       body: LoadingWrapper(
         child: Column(
           children: [
@@ -52,7 +54,9 @@ class _HomeScreenState extends State<HomeScreen> {
               height: 56,
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
               decoration: BoxDecoration(
-                color: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+                color: isDark
+                    ? AppColors.backgroundDark
+                    : AppColors.backgroundLight,
                 border: Border(
                   bottom: BorderSide(
                     color: isDark
@@ -103,64 +107,36 @@ class _HomeScreenState extends State<HomeScreen> {
 
   AppBar _buildDefaultAppBar(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return AppBar(
-        title: ShaderMask(
-          shaderCallback: (bounds) => LinearGradient(
-            colors: [colorScheme.primary, AppColors.amberDark],
-          ).createShader(bounds),
-          child: Text(
-            'CampusNet',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-          ),
+      title: Text(
+        'CampusNet',
+        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              color: AppColors.amberSignature,
+              fontWeight: FontWeight.w800,
+              fontSize: 24,
+              letterSpacing: -0.5,
+            ),
+      ),
+      centerTitle: false,
+      backgroundColor:
+          isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+      elevation: 0,
+      actions: [
+        IconButton(
+          icon: const Icon(LucideIcons.search, size: 22),
+          onPressed: () {
+            setState(() {
+              _isSearchActive = true;
+            });
+          },
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(LucideIcons.plusSquare),
-            onPressed: () => context.push('/social-feed'),
-          ),
-          // NetMind AI button with special gradient effect
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.amberSignature, AppColors.amberDark],
-              ),
-              shape: BoxShape.circle,
-            ),
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () => context.push('/ai-assistant'),
-                borderRadius: BorderRadius.circular(20),
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  alignment: Alignment.center,
-                  child: const Icon(
-                    LucideIcons.brain,
-                    color: AppColors.primaryDark,
-                    size: 20,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          IconButton(
-            icon: const Icon(LucideIcons.search),
-            onPressed: () {
-              setState(() {
-                _isSearchActive = true;
-              });
-            },
-          ),
-          _buildNotificationIcon(context, colorScheme),
-          _buildMessagesIcon(context, colorScheme),
-          const SizedBox(width: AppSpacing.sm),
-        ],
-      );
+        _buildNotificationIcon(context, colorScheme),
+        _buildMessagesIcon(context, colorScheme),
+        const SizedBox(width: AppSpacing.sm),
+      ],
+    );
   }
 
   AppBar _buildSearchAppBar(BuildContext context) {
@@ -178,7 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
         IconButton(
           icon: const Icon(LucideIcons.x),
           onPressed: () {
-              if (_searchController.text.isEmpty) {
+            if (_searchController.text.isEmpty) {
               setState(() {
                 _isSearchActive = false;
               });
@@ -231,12 +207,17 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
               color: colorScheme.error,
               shape: BoxShape.circle,
-              border: Border.all(color: Theme.of(context).appBarTheme.backgroundColor!, width: 2),
+              border: Border.all(
+                  color: Theme.of(context).appBarTheme.backgroundColor!,
+                  width: 2),
             ),
             constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
             child: const Text(
               '3', // Mock unread count
-              style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
           ),

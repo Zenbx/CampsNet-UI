@@ -59,40 +59,42 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
     final messages = _messages;
 
-    // WhatsApp-style background colors
-    final Color chatBackgroundColor =
-        isDark ? const Color(0xFF0B141A) : const Color(0xFFEFEFEF);
+    // Use darker background for chat to improve contrast
+    final Color chatBackgroundColor = isDark
+        ? const Color(0xFF050B14)
+        : const Color(0xFFE2E8F0); // Darker dark, darker light for contrast
 
     return Scaffold(
       backgroundColor: chatBackgroundColor,
       appBar: AppBar(
         elevation: 0,
-        leadingWidth: 70,
+        backgroundColor:
+            isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
         titleSpacing: 0,
-        leading: Row(
-          children: [
-            IconButton(
-              padding: const EdgeInsets.only(left: 8),
-              icon: const Icon(LucideIcons.arrowLeft),
-              onPressed: () => context.pop(),
-            ),
-            const SizedBox(width: 4),
-          ],
+        leadingWidth: 40,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 8.0),
+          child: IconButton(
+            icon: Icon(LucideIcons.arrowLeft,
+                color: isDark
+                    ? AppColors.textPrimaryDark
+                    : AppColors.textPrimaryLight),
+            onPressed: () => context.pop(),
+          ),
         ),
         title: InkWell(
-          onTap: () {
-            // TODO: Open conversation details
-          },
+          onTap: () {},
           child: Row(
             children: [
               Hero(
                 tag: 'avatar_${conversation.id}',
                 child: CircleAvatar(
-                  radius: 20,
-                  backgroundColor: AppColors.amberSignature.withValues(alpha: 0.2),
+                  radius: 18,
+                  backgroundColor:
+                      AppColors.amberSignature.withValues(alpha: 0.2),
                   child: conversation.isGroup
                       ? Icon(LucideIcons.users,
-                          size: 20, color: AppColors.amberSignature)
+                          size: 18, color: AppColors.amberSignature)
                       : Text(
                           conversation.participants
                               .firstWhere((u) => u.id != 'user_1',
@@ -103,15 +105,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       conversation.name,
-                      style: textTheme.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w600),
+                      style: textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w700),
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
@@ -119,6 +121,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           ? '${conversation.participants.length} membres'
                           : 'En ligne',
                       style: textTheme.bodySmall?.copyWith(
+                        fontSize: 10,
                         color: isDark
                             ? AppColors.textSecondaryDark
                             : AppColors.textSecondaryLight,
@@ -133,24 +136,28 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(LucideIcons.video, size: 22),
-            onPressed: () {
-              final name = conversation.name;
-              context.push('/call/video/incoming/$name');
-            },
+            icon: Icon(LucideIcons.video,
+                size: 20,
+                color: isDark
+                    ? AppColors.textPrimaryDark
+                    : AppColors.textPrimaryLight),
+            onPressed: () {},
           ),
           IconButton(
-            icon: const Icon(LucideIcons.phone, size: 22),
-            onPressed: () {
-              final name = conversation.name;
-              context.push('/call/audio/incoming/$name');
-            },
+            icon: Icon(LucideIcons.phone,
+                size: 20,
+                color: isDark
+                    ? AppColors.textPrimaryDark
+                    : AppColors.textPrimaryLight),
+            onPressed: () {},
           ),
           IconButton(
-            icon: const Icon(LucideIcons.moreVertical, size: 22),
-            onPressed: () {
-              // TODO: Open conversation options menu
-            },
+            icon: Icon(LucideIcons.moreVertical,
+                size: 20,
+                color: isDark
+                    ? AppColors.textPrimaryDark
+                    : AppColors.textPrimaryLight),
+            onPressed: () {},
           ),
         ],
       ),
@@ -161,15 +168,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               child: ListView.builder(
                 controller: _scrollController,
                 padding:
-                    const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                    const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
                 itemCount: messages.length,
                 itemBuilder: (context, index) {
                   final msg = messages[index];
                   final isMe = msg.sender.id == MockData.currentUser.id;
-                  final showSenderName =
-                      !isMe && conversation.isGroup;
+                  final showSenderName = !isMe && conversation.isGroup;
 
-                  // Check if we need to show date separator
                   bool showDateSeparator = false;
                   if (index == 0) {
                     showDateSeparator = true;
@@ -196,19 +201,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               ),
             ),
 
-            // Input Area - Modern WhatsApp style
+            // Use seamless input area (same color as background/surface, no border)
             Container(
-              padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    blurRadius: 4,
-                    offset: const Offset(0, -1),
-                  ),
-                ],
-              ),
+              padding:
+                  const EdgeInsets.only(left: 8, right: 8, bottom: 8, top: 4),
+              color:
+                  isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
               child: SafeArea(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -216,22 +214,20 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     Expanded(
                       child: Container(
                         decoration: BoxDecoration(
-                          color: isDark
-                              ? AppColors.backgroundDark
-                              : Colors.white,
+                          // Input background matches container or is slightly lighter/darker but subtle
+                          color:
+                              isDark ? const Color(0xFF1E293B) : Colors.white,
                           borderRadius: BorderRadius.circular(24),
+                          // No shadow/border requested: "ne veut pas de border... doit etre la mm couleur"
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             IconButton(
-                              icon: Icon(
-                                LucideIcons.smile,
-                                color: isDark
-                                    ? AppColors.textSecondaryDark
-                                    : AppColors.textSecondaryLight,
-                                size: 24,
-                              ),
+                              icon: Icon(LucideIcons.smile,
+                                  color: isDark
+                                      ? AppColors.textSecondaryDark
+                                      : AppColors.textSecondaryLight),
                               onPressed: () {},
                             ),
                             Expanded(
@@ -239,37 +235,29 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                 controller: _controller,
                                 minLines: 1,
                                 maxLines: 5,
-                                cursorColor: AppColors.amberSignature,
                                 style: textTheme.bodyMedium,
                                 decoration: const InputDecoration(
                                   hintText: 'Message',
                                   border: InputBorder.none,
-                                  enabledBorder: InputBorder.none,
-                                  focusedBorder: InputBorder.none,
+                                  isDense: true,
                                   contentPadding:
                                       EdgeInsets.symmetric(vertical: 12),
                                 ),
                               ),
                             ),
                             IconButton(
-                              icon: Icon(
-                                LucideIcons.paperclip,
-                                color: isDark
-                                    ? AppColors.textSecondaryDark
-                                    : AppColors.textSecondaryLight,
-                                size: 22,
-                              ),
+                              icon: Icon(LucideIcons.paperclip,
+                                  color: isDark
+                                      ? AppColors.textSecondaryDark
+                                      : AppColors.textSecondaryLight),
                               onPressed: () {},
                             ),
                             if (!_isTyping)
                               IconButton(
-                                icon: Icon(
-                                  LucideIcons.camera,
-                                  color: isDark
-                                      ? AppColors.textSecondaryDark
-                                      : AppColors.textSecondaryLight,
-                                  size: 22,
-                                ),
+                                icon: Icon(LucideIcons.camera,
+                                    color: isDark
+                                        ? AppColors.textSecondaryDark
+                                        : AppColors.textSecondaryLight),
                                 onPressed: () {},
                               ),
                             const SizedBox(width: 4),
@@ -278,38 +266,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    // Send/Voice button
                     Container(
                       height: 48,
                       width: 48,
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [
-                            AppColors.amberSignature,
-                            AppColors.amberDark
-                          ],
-                        ),
+                      decoration: const BoxDecoration(
+                        color: AppColors.amberSignature,
                         shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.amberSignature
-                                .withValues(alpha: 0.4),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
+                        // Removed shadow for cleaner look if requested, keeping it simple
                       ),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          customBorder: const CircleBorder(),
-                          onTap: _isTyping ? _send : () {},
-                          child: Icon(
+                      child: IconButton(
+                        icon: Icon(
                             _isTyping ? LucideIcons.send : LucideIcons.mic,
-                            color: AppColors.primaryDark,
-                            size: 20,
-                          ),
-                        ),
+                            color: Colors.white),
+                        onPressed: _isTyping ? _send : () {},
                       ),
                     ),
                   ],
@@ -342,32 +311,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
 
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 12),
-      child: Center(
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: isDark
-                ? AppColors.backgroundDark.withValues(alpha: 0.7)
-                : Colors.white.withValues(alpha: 0.9),
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.1),
-                blurRadius: 4,
-              ),
-            ],
-          ),
-          child: Text(
-            dateText,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: isDark
-                  ? AppColors.textSecondaryDark
-                  : AppColors.textSecondaryLight,
-            ),
-          ),
+      margin: const EdgeInsets.symmetric(vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      decoration: BoxDecoration(
+        color: isDark
+            ? Colors.black.withOpacity(0.2)
+            : Colors.black.withOpacity(0.05),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        dateText,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: isDark
+              ? AppColors.textSecondaryDark
+              : AppColors.textSecondaryLight,
         ),
       ),
     );
@@ -389,99 +348,95 @@ class _MessageBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(
-        bottom: 4,
-        left: isMe ? 48 : 0,
-        right: isMe ? 0 : 48,
-      ),
-      child: Align(
-        alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            gradient: isMe
-                ? const LinearGradient(
-                    colors: [AppColors.amberSignature, AppColors.amberDark],
-                  )
-                : null,
-            color: isMe
-                ? null
-                : (isDark ? const Color(0xFF1F2C34) : Colors.white),
-            borderRadius: BorderRadius.only(
-              topLeft: const Radius.circular(16),
-              topRight: const Radius.circular(16),
-              bottomLeft: isMe ? const Radius.circular(16) : const Radius.circular(4),
-              bottomRight: isMe ? const Radius.circular(4) : const Radius.circular(16),
+    // Incoming messages: High contrast background (White/Dark Surface)
+    // Outgoing: Amber Signature
+    final bgColor = isMe
+        ? AppColors.amberSignature
+        : (isDark ? const Color(0xFF1E293B) : Colors.white);
+
+    return Align(
+      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 4, left: 12, right: 12),
+        constraints:
+            BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadius.only(
+            topLeft: const Radius.circular(18),
+            topRight: const Radius.circular(18),
+            bottomLeft:
+                isMe ? const Radius.circular(18) : const Radius.circular(4),
+            bottomRight:
+                isMe ? const Radius.circular(4) : const Radius.circular(18),
+          ),
+          // Add subtle shadow to incoming for better visibility against dark BG
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              blurRadius: 2,
+              offset: const Offset(0, 1),
+            )
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (showSenderName)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(
+                  message.sender.fullName,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.amberSignature, // Name in color
+                  ),
+                ),
+              ),
+            Text(
+              message.content,
+              style: TextStyle(
+                fontSize: 15,
+                height: 1.3,
+                color: isMe
+                    ? Colors.white
+                    : (isDark
+                        ? AppColors.textPrimaryDark // standard dark mode white
+                        : AppColors.textPrimaryLight),
+              ),
             ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.08),
-                blurRadius: 4,
-                offset: const Offset(0, 1),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (showSenderName)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: Text(
-                    message.sender.fullName,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.amberSignature,
-                    ),
+            const SizedBox(height: 2),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(
+                  _formatTime(message.timestamp),
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: isMe
+                        ? Colors.white.withOpacity(0.7)
+                        : (isDark
+                            ? AppColors.textSecondaryDark
+                            : AppColors.textSecondaryLight),
                   ),
                 ),
-              Text(
-                message.content,
-                style: TextStyle(
-                  fontSize: 15,
-                  height: 1.4,
-                  color: isMe
-                      ? AppColors.primaryDark
-                      : (isDark
-                          ? AppColors.textPrimaryDark
-                          : AppColors.textPrimaryLight),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    _formatTime(message.timestamp),
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: isMe
-                          ? AppColors.primaryDark.withValues(alpha: 0.7)
-                          : (isDark
-                                  ? AppColors.textSecondaryDark
-                                  : AppColors.textSecondaryLight)
-                              .withValues(alpha: 0.8),
-                    ),
+                if (isMe) ...[
+                  const SizedBox(width: 4),
+                  Icon(
+                    message.status == MessageStatus.read
+                        ? LucideIcons.checkCheck
+                        : LucideIcons.check,
+                    size: 12,
+                    color: Colors.white.withOpacity(0.8),
                   ),
-                  if (isMe) ...[
-                    const SizedBox(width: 4),
-                    Icon(
-                      message.status == MessageStatus.read
-                          ? LucideIcons.checkCheck
-                          : LucideIcons.check,
-                      size: 14,
-                      color: message.status == MessageStatus.read
-                          ? AppColors.info
-                          : AppColors.primaryDark.withValues(alpha: 0.7),
-                    ),
-                  ],
                 ],
-              ),
-            ],
-          ),
+              ],
+            ),
+          ],
         ),
       ),
     );

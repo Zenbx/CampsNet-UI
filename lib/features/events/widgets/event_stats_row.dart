@@ -26,6 +26,10 @@ class EventStatsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dateFormat = DateFormat('d MMM, HH:mm', 'fr_FR');
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final primaryTextColor = isDark ? Colors.white : AppColors.textPrimaryLight;
+    final secondaryTextColor =
+        isDark ? Colors.white70 : AppColors.textSecondaryLight;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,11 +45,11 @@ class EventStatsRow extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               dateFormat.format(startTime),
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'JetBrainsMono',
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: primaryTextColor,
               ),
             ),
           ],
@@ -64,9 +68,9 @@ class EventStatsRow extends StatelessWidget {
               Flexible(
                 child: Text(
                   location,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
-                    color: Colors.white70,
+                    color: secondaryTextColor,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -89,11 +93,11 @@ class EventStatsRow extends StatelessWidget {
               maxCapacity != null
                   ? '$participantCount/$maxCapacity'
                   : '$participantCount',
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'JetBrainsMono',
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: primaryTextColor,
               ),
             ),
             if (isFull) ...[

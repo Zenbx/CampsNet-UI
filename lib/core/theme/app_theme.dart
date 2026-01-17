@@ -13,7 +13,8 @@ class AppTheme {
   // DARK THEME (Recommended Default)
   // ============================================
   static ThemeData get darkTheme {
-    final textTheme = AppTypography.textTheme(AppColors.textPrimaryDark, AppColors.textSecondaryDark);
+    final textTheme = AppTypography.textTheme(
+        AppColors.textPrimaryDark, AppColors.textSecondaryDark);
 
     return ThemeData(
       useMaterial3: true,
@@ -54,7 +55,8 @@ class AppTheme {
   // LIGHT THEME
   // ============================================
   static ThemeData get lightTheme {
-    final textTheme = AppTypography.textTheme(AppColors.textPrimaryLight, AppColors.textSecondaryLight);
+    final textTheme = AppTypography.textTheme(
+        AppColors.textPrimaryLight, AppColors.textSecondaryLight);
 
     return ThemeData(
       useMaterial3: true,
@@ -95,15 +97,22 @@ class AppTheme {
   // Private Component Theme Helpers
   // ============================================
 
-  static AppBarTheme _appBarTheme({required bool isDark, required TextTheme textTheme}) {
+  static AppBarTheme _appBarTheme(
+      {required bool isDark, required TextTheme textTheme}) {
     return AppBarTheme(
-      backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+      backgroundColor:
+          isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
       elevation: 0,
       scrolledUnderElevation: 0.5, // Subtle elevation on scroll
-      shadowColor: isDark ? Colors.black.withOpacity(0.3) : Colors.black.withOpacity(0.1),
+      shadowColor: isDark
+          ? Colors.black.withOpacity(0.3)
+          : Colors.black.withOpacity(0.1),
       centerTitle: true,
-      systemOverlayStyle: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
-      iconTheme: IconThemeData(color: isDark ? AppColors.amberSignature : AppColors.amberDark, size: 26),
+      systemOverlayStyle:
+          isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      iconTheme: IconThemeData(
+          color: isDark ? AppColors.amberSignature : AppColors.amberDark,
+          size: 26),
       titleTextStyle: textTheme.displaySmall?.copyWith(fontSize: 20),
     );
   }
@@ -111,39 +120,49 @@ class AppTheme {
   static CardThemeData _cardTheme({required bool isDark}) {
     return CardThemeData(
       color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
-      elevation: 0, // Shadows are handled by BoxDecoration
+      elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.radiusLG,
+        side: BorderSide(
+          color: isDark
+              ? AppColors.dividerDark.withOpacity(0.1)
+              : AppColors.dividerLight.withOpacity(0.5),
+          width: 1,
+        ),
       ),
-      margin: EdgeInsets.zero, // Margins handled by layout
+      margin: EdgeInsets.zero,
     );
   }
-  
+
   static InputDecorationTheme _inputDecorationTheme({required bool isDark}) {
     return InputDecorationTheme(
       filled: true,
-      fillColor: isDark ? AppColors.surfaceElevatedDark : AppColors.surfaceLight,
-      hintStyle: TextStyle(color: isDark ? AppColors.textDisabledDark : AppColors.textDisabledLight),
-      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 18), // 52px height
+      fillColor:
+          isDark ? AppColors.surfaceElevatedDark : AppColors.surfaceLight,
+      hintStyle: TextStyle(
+          color: isDark
+              ? AppColors.textDisabledDark
+              : AppColors.textDisabledLight),
+      contentPadding:
+          const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 16),
       border: OutlineInputBorder(
-        borderRadius: AppRadius.radiusFull,
-        borderSide: BorderSide(color: isDark ? AppColors.dividerDark : AppColors.dividerLight, width: 0),
+        borderRadius: AppRadius.radiusMD,
+        borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: AppRadius.radiusFull,
-        borderSide: BorderSide(color: isDark ? AppColors.dividerDark.withOpacity(0.5) : AppColors.dividerLight, width: 0),
+        borderRadius: AppRadius.radiusMD,
+        borderSide: BorderSide(
+            color: isDark ? AppColors.dividerDark : AppColors.dividerLight),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: AppRadius.radiusFull,
-        borderSide: BorderSide(color: isDark ? AppColors.amberSignature : AppColors.amberDark, width: 0),
+        borderRadius: AppRadius.radiusMD,
+        borderSide: BorderSide(
+            color: isDark ? AppColors.amberSignature : AppColors.primaryLight,
+            width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: AppRadius.radiusFull,
-        borderSide: const BorderSide(color: AppColors.error, width: 0),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: AppRadius.radiusFull,
-        borderSide: const BorderSide(color: AppColors.error, width: 0),
+        borderRadius: AppRadius.radiusMD,
+        borderSide: const BorderSide(color: AppColors.error),
       ),
     );
   }
@@ -152,12 +171,17 @@ class AppTheme {
     return ElevatedButtonThemeData(
       style: ButtonStyle(
         minimumSize: WidgetStateProperty.all(const Size.fromHeight(52)),
-        padding: WidgetStateProperty.all(const EdgeInsets.symmetric(horizontal: AppSpacing.xl)),
-        shape: WidgetStateProperty.all(const RoundedRectangleBorder(borderRadius: AppRadius.radiusMD)),
-        textStyle: WidgetStateProperty.all(AppTypography.textTheme(Colors.white, Colors.white).labelLarge),
+        padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(horizontal: AppSpacing.xl)),
+        shape: WidgetStateProperty.all(
+            const RoundedRectangleBorder(borderRadius: AppRadius.radiusMD)),
+        textStyle: WidgetStateProperty.all(
+            AppTypography.textTheme(Colors.white, Colors.white).labelLarge),
         elevation: WidgetStateProperty.all(0), // Handled by custom decoration
-        backgroundColor: WidgetStateProperty.all(Colors.transparent), // Handled by custom decoration
-        foregroundColor: WidgetStateProperty.all(isDark ? AppColors.primaryDark : AppColors.surfaceLight),
+        backgroundColor: WidgetStateProperty.all(
+            Colors.transparent), // Handled by custom decoration
+        foregroundColor: WidgetStateProperty.all(
+            isDark ? AppColors.primaryDark : AppColors.surfaceLight),
         overlayColor: WidgetStateProperty.all(Colors.white.withOpacity(0.1)),
       ),
     );
@@ -176,13 +200,15 @@ class AppTheme {
       ),
     );
   }
-  
+
   static TextButtonThemeData _textButtonTheme({required bool isDark}) {
     final color = isDark ? AppColors.amberSignature : AppColors.amberDark;
     return TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: color,
-        textStyle: AppTypography.textTheme(color, color).labelLarge?.copyWith(fontWeight: FontWeight.w600),
+        textStyle: AppTypography.textTheme(color, color)
+            .labelLarge
+            ?.copyWith(fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -193,7 +219,10 @@ class AppTheme {
       foregroundColor: isDark ? AppColors.primaryDark : AppColors.surfaceLight,
       elevation: 0, // Handled by custom decoration
       shape: const CircleBorder(),
-      extendedTextStyle: AppTypography.textTheme(isDark ? AppColors.primaryDark : AppColors.surfaceLight, Colors.transparent).labelLarge,
+      extendedTextStyle: AppTypography.textTheme(
+              isDark ? AppColors.primaryDark : AppColors.surfaceLight,
+              Colors.transparent)
+          .labelLarge,
     );
   }
 
@@ -204,36 +233,49 @@ class AppTheme {
       space: 1,
     );
   }
-  
+
   static ChipThemeData _chipTheme({required bool isDark}) {
-    final selectedColor = isDark ? AppColors.amberSignature : AppColors.amberDark;
+    final selectedColor =
+        isDark ? AppColors.amberSignature : AppColors.amberDark;
     return ChipThemeData(
-      backgroundColor: isDark ? AppColors.surfaceElevatedDark : AppColors.surfaceElevatedLight,
+      backgroundColor: isDark
+          ? AppColors.surfaceElevatedDark
+          : AppColors.surfaceElevatedLight,
       selectedColor: selectedColor.withOpacity(0.2),
       checkmarkColor: selectedColor,
-      labelStyle: TextStyle(color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight, fontWeight: FontWeight.w500),
+      labelStyle: TextStyle(
+          color:
+              isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
+          fontWeight: FontWeight.w500),
       shape: const RoundedRectangleBorder(borderRadius: AppRadius.radiusSM),
-      side: BorderSide(color: isDark ? AppColors.dividerDark : AppColors.dividerLight, width: 1.5),
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+      side: BorderSide(
+          color: isDark ? AppColors.dividerDark : AppColors.dividerLight,
+          width: 1.5),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md, vertical: AppSpacing.sm),
     );
   }
 
   static NavigationBarThemeData _navigationBarTheme({required bool isDark}) {
-    // Note: The actual navigation bar is custom-built in MainLayout. 
+    // Note: The actual navigation bar is custom-built in MainLayout.
     // This is for any potential native usage.
     final color = isDark ? AppColors.amberSignature : AppColors.amberDark;
-    final unselectedColor = isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight;
+    final unselectedColor =
+        isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight;
     return NavigationBarThemeData(
       backgroundColor: isDark ? AppColors.primaryDark : AppColors.surfaceLight,
       height: 72,
       indicatorColor: Colors.transparent,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       iconTheme: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.selected)) return IconThemeData(color: color, size: 26);
+        if (states.contains(WidgetState.selected))
+          return IconThemeData(color: color, size: 26);
         return IconThemeData(color: unselectedColor, size: 24);
       }),
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.selected)) return TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w600);
+        if (states.contains(WidgetState.selected))
+          return TextStyle(
+              fontSize: 12, color: color, fontWeight: FontWeight.w600);
         return TextStyle(fontSize: 12, color: unselectedColor);
       }),
     );

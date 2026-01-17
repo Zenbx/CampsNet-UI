@@ -98,29 +98,25 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Entrez votre email institutionnel et nous vous enverrons un lien pour réinitialiser votre mot de passe.',
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            'Entrez votre pseudo et nous vous enverrons un lien pour réinitialiser votre mot de passe.',
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: isDark
                       ? AppColors.textSecondaryDark
                       : AppColors.textSecondaryLight,
                 ),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: AppSpacing.xxl),
-
-          // Email field
+          const SizedBox(height: AppSpacing.xl),
+          // Pseudo Check
           CampusInput(
-            label: 'Email institutionnel',
-            hint: 'votre.nom@campus.edu',
             controller: _emailController,
-            keyboardType: TextInputType.emailAddress,
-            prefixIcon: const Icon(LucideIcons.mail, size: 20),
+            label: 'Pseudo',
+            hint: 'Votre pseudo',
+            keyboardType: TextInputType.text,
+            prefixIcon: const Icon(LucideIcons.user, size: 20),
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Veuillez entrer votre email';
-              }
-              if (!value.contains('@')) {
-                return 'Email invalide';
+                return 'Veuillez entrer votre pseudo';
               }
               return null;
             },

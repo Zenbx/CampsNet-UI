@@ -32,7 +32,11 @@ class Community {
   });
 
   bool get isSubcommunity => parentCommunityId != null;
-  bool get hasSubcommunities => subcommunityIds != null && subcommunityIds!.isNotEmpty;
+  bool get hasSubcommunities =>
+      subcommunityIds != null && subcommunityIds!.isNotEmpty;
+
+  // Helper for UI
+  String? get imageUrl => iconUrl;
 }
 
 enum CommunityType {

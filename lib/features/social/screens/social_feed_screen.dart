@@ -35,20 +35,37 @@ class _SocialFeedScreenState extends State<SocialFeedScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
+      extendBody:
+          true, // Allow content behind bottom nav? No, MainLayout handles nav.
+      // But MainLayout wraps this. So this Scaffold is inside MainLayout body.
+      // We want the video to go edge-to-edge.
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(LucideIcons.arrowLeft, color: Colors.white),
-          onPressed: () => context.pop(),
-        ),
-        title: const Text(
-          'Feed',
-          style: TextStyle(
-            fontFamily: 'Poppins',
-            fontWeight: FontWeight.w700,
-            color: Colors.white,
-          ),
+        automaticallyImplyLeading: false, // No back button for main tab
+        title: Row(
+          children: [
+            const Icon(LucideIcons.activity,
+                color: AppColors.amberSignature, size: 24),
+            const SizedBox(width: 8),
+            Text(
+              'Pulse',
+              style: TextStyle(
+                fontFamily: 'Poppins',
+                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                letterSpacing: -0.5,
+                color: Colors.white,
+                shadows: [
+                  Shadow(
+                    color: Colors.black.withOpacity(0.5),
+                    offset: const Offset(0, 2),
+                    blurRadius: 4,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
         actions: [
           IconButton(

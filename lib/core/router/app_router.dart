@@ -51,22 +51,26 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/call/audio/incoming/:name',
         name: 'call_audio_incoming',
-        builder: (context, state) => CallAudioIncoming(name: Uri.decodeComponent(state.pathParameters['name']!)),
+        builder: (context, state) => CallAudioIncoming(
+            name: Uri.decodeComponent(state.pathParameters['name']!)),
       ),
       GoRoute(
         path: '/call/audio/active/:name',
         name: 'call_audio_active',
-        builder: (context, state) => CallAudioActive(name: Uri.decodeComponent(state.pathParameters['name']!)),
+        builder: (context, state) => CallAudioActive(
+            name: Uri.decodeComponent(state.pathParameters['name']!)),
       ),
       GoRoute(
         path: '/call/video/incoming/:name',
         name: 'call_video_incoming',
-        builder: (context, state) => CallVideoIncoming(name: Uri.decodeComponent(state.pathParameters['name']!)),
+        builder: (context, state) => CallVideoIncoming(
+            name: Uri.decodeComponent(state.pathParameters['name']!)),
       ),
       GoRoute(
         path: '/call/video/active/:name',
         name: 'call_video_active',
-        builder: (context, state) => CallVideoActive(name: Uri.decodeComponent(state.pathParameters['name']!)),
+        builder: (context, state) => CallVideoActive(
+            name: Uri.decodeComponent(state.pathParameters['name']!)),
       ),
       GoRoute(
         path: '/chat/:id',
@@ -76,7 +80,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           return ChatScreen(conversationId: id);
         },
       ),
-       GoRoute(
+      GoRoute(
         path: '/chat/create',
         name: 'create_group',
         builder: (context, state) => const CreateGroupScreen(),
@@ -84,9 +88,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/chat/group/:id',
         name: 'group_chat',
-        builder: (context, state) => GroupChatScreen(groupId: state.pathParameters['id']!),
+        builder: (context, state) =>
+            GroupChatScreen(groupId: state.pathParameters['id']!),
       ),
-       GoRoute(
+      GoRoute(
         path: '/home/create-post',
         name: 'create_post',
         builder: (context, state) => const CreatePostScreen(),
@@ -99,14 +104,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/post/:id',
         name: 'post_detail',
-        builder: (context, state) => PostDetailScreen(postId: state.pathParameters['id']!),
+        builder: (context, state) =>
+            PostDetailScreen(postId: state.pathParameters['id']!),
       ),
-       GoRoute(
+      GoRoute(
         path: '/notifications',
         name: 'notifications',
         builder: (context, state) => const NotificationsScreen(),
       ),
-       GoRoute(
+      GoRoute(
         path: '/communities/add-member',
         name: 'add_member',
         builder: (context, state) => const AddMemberScreen(),
@@ -116,11 +122,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'community_settings',
         builder: (context, state) => const CommunitySettingsScreen(),
       ),
-      GoRoute(
-        path: '/social-feed',
-        name: 'social_feed',
-        builder: (context, state) => const SocialFeedScreen(),
-      ),
+      // Social Feed moved to Bottom Nav as 'Pulse'
       GoRoute(
         path: '/social/create',
         name: 'create_social_post',
@@ -171,22 +173,47 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/home',
             name: 'home',
-            builder: (context, state) => const HomeScreen(),
+            pageBuilder: (context, state) => _buildPageWithTransition(
+              context: context,
+              state: state,
+              child: const HomeScreen(),
+            ),
           ),
           GoRoute(
             path: '/communities',
             name: 'communities',
-            builder: (context, state) => const CommunitiesScreen(),
+            pageBuilder: (context, state) => _buildPageWithTransition(
+              context: context,
+              state: state,
+              child: const CommunitiesScreen(),
+            ),
           ),
           GoRoute(
             path: '/messages',
             name: 'messages',
-            builder: (context, state) => const MessagesScreen(),
+            pageBuilder: (context, state) => _buildPageWithTransition(
+              context: context,
+              state: state,
+              child: const MessagesScreen(),
+            ),
+          ),
+          GoRoute(
+            path: '/pulse',
+            name: 'pulse',
+            pageBuilder: (context, state) => _buildPageWithTransition(
+              context: context,
+              state: state,
+              child: const SocialFeedScreen(),
+            ),
           ),
           GoRoute(
             path: '/events',
             name: 'events',
-            builder: (context, state) => const EventsScreen(),
+            pageBuilder: (context, state) => _buildPageWithTransition(
+              context: context,
+              state: state,
+              child: const EventsScreen(),
+            ),
           ),
           GoRoute(
             path: '/events/create',
@@ -204,12 +231,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/events/:id/edit',
             name: 'edit_event',
-            builder: (context, state) => EditEventScreen(eventId: state.pathParameters['id']!),
+            builder: (context, state) =>
+                EditEventScreen(eventId: state.pathParameters['id']!),
           ),
           GoRoute(
             path: '/events/:id/invite',
             name: 'invite_event',
-            builder: (context, state) => InviteEventScreen(eventId: state.pathParameters['id']!),
+            builder: (context, state) =>
+                InviteEventScreen(eventId: state.pathParameters['id']!),
           ),
           GoRoute(
             path: '/events/history',
@@ -219,7 +248,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/profile',
             name: 'profile',
-            builder: (context, state) => const ProfileScreen(),
+            pageBuilder: (context, state) => _buildPageWithTransition(
+              context: context,
+              state: state,
+              child: const ProfileScreen(),
+            ),
           ),
           GoRoute(
             path: '/profile/edit',
@@ -234,7 +267,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/users/:id',
             name: 'user_profile',
-            builder: (context, state) => UserProfileScreen(userId: state.pathParameters['id']!),
+            builder: (context, state) =>
+                UserProfileScreen(userId: state.pathParameters['id']!),
           ),
           GoRoute(
             path: '/communities/create',
@@ -259,7 +293,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/communities/:id/edit',
             name: 'edit_community',
-            builder: (context, state) => EditCommunityScreen(communityId: state.pathParameters['id']!),
+            builder: (context, state) =>
+                EditCommunityScreen(communityId: state.pathParameters['id']!),
           ),
           GoRoute(
             path: '/communities/:id/manage',
@@ -271,3 +306,19 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
+
+CustomTransitionPage _buildPageWithTransition({
+  required BuildContext context,
+  required GoRouterState state,
+  required Widget child,
+}) {
+  return CustomTransitionPage(
+    key: state.pageKey,
+    child: child,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      return FadeTransition(
+          opacity: animation,
+          child: child); // Simple fade for main tabs is standard compliant
+    },
+  );
+}

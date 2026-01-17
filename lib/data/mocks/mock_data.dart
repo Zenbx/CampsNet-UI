@@ -16,7 +16,7 @@ class MockData {
     id: 'user_1',
     firstName: 'Jeff',
     lastName: 'Belekotan',
-    email: 'jeff.belekotan@enspy-uy1.cm',
+    email: 'jeff.dev', // Pseudo
     role: UserRole.student,
     bio: 'Étudiant en informatique passionnée par le développement mobile',
     joinedAt: DateTime.now().subtract(const Duration(days: 365)),
@@ -29,7 +29,7 @@ class MockData {
       id: 'user_2',
       firstName: 'Savio',
       lastName: 'Tsafack',
-      email: 'savio.tsafack@enspy-uy1.cm',
+      email: 'savio.ts', // Pseudo
       role: UserRole.student,
       bio: 'Passionné de sport et de technologie',
       joinedAt: DateTime.now().subtract(const Duration(days: 300)),
@@ -39,7 +39,7 @@ class MockData {
       id: 'user_3',
       firstName: 'Maniche',
       lastName: 'Simo',
-      email: 'maniche.simo@enspy-uy1.cm',
+      email: 'maniche.math', // Pseudo
       role: UserRole.teacher,
       bio: 'Professeure de mathématiques',
       joinedAt: DateTime.now().subtract(const Duration(days: 800)),
@@ -49,7 +49,7 @@ class MockData {
       id: 'user_4',
       firstName: 'Pio',
       lastName: 'Sountsa',
-      email: 'pio.sountsa@enspy-uy1.cm',
+      email: 'pio.design', // Pseudo
       role: UserRole.student,
       bio: 'Étudiant en design graphique',
       joinedAt: DateTime.now().subtract(const Duration(days: 200)),
@@ -59,7 +59,7 @@ class MockData {
       id: 'user_5',
       firstName: 'Cynthia',
       lastName: 'Cynthia',
-      email: 'cynthia.cynthia@enspy-uy1.cm',
+      email: 'cynthia.admin', // Pseudo
       role: UserRole.admin,
       bio: 'Responsable de la vie étudiante',
       joinedAt: DateTime.now().subtract(const Duration(days: 1200)),
@@ -69,7 +69,7 @@ class MockData {
       id: 'user_6',
       firstName: 'Dr Juslin',
       lastName: 'Kutche',
-      email: 'juslin.kutche@enspy-uy1.cm',
+      email: 'juslin.music', // Pseudo
       role: UserRole.student,
       bio: 'Passionné de musique et de culture',
       joinedAt: DateTime.now().subtract(const Duration(days: 150)),
@@ -79,7 +79,7 @@ class MockData {
       id: 'user_7',
       firstName: 'Marcelle',
       lastName: 'Pierre',
-      email: 'marcelle.pierre@enspy-uy1.cm',
+      email: 'marcelle.lit', // Pseudo
       role: UserRole.teacher,
       bio: 'Enseignante en littérature',
       joinedAt: DateTime.now().subtract(const Duration(days: 900)),
@@ -95,13 +95,15 @@ class MockData {
     Community(
       id: 'comm_0',
       name: 'Département Génie Informatique',
-      description: 'Département officiel de Génie Informatique - Tous niveaux confondus',
+      description:
+          'Département officiel de Génie Informatique - Tous niveaux confondus',
       type: CommunityType.public,
       memberCount: 450,
       createdAt: DateTime.now().subtract(const Duration(days: 800)),
       creator: users[2],
       category: CommunityCategory.academic,
-      rules: 'Communauté officielle du département - Respectez le code de conduite académique',
+      rules:
+          'Communauté officielle du département - Respectez le code de conduite académique',
       subcommunityIds: ['comm_0_sub1', 'comm_0_sub2', 'comm_0_sub3'],
     ),
     // Subcommunities
@@ -210,7 +212,8 @@ class MockData {
       id: 'post_1',
       author: users[4],
       community: communities[2],
-      content: '🎉 Grande soirée d\'intégration ce vendredi ! Inscriptions ouvertes sur le site du BDE. Ne manquez pas cet événement incontournable !',
+      content:
+          '🎉 Grande soirée d\'intégration ce vendredi ! Inscriptions ouvertes sur le site du BDE. Ne manquez pas cet événement incontournable !',
       imageUrls: ['https://picsum.photos/seed/post1/800/600'],
       createdAt: DateTime.now().subtract(const Duration(hours: 2)),
       likeCount: 87,
@@ -223,7 +226,8 @@ class MockData {
       id: 'post_2',
       author: users[2],
       community: communities[0],
-      content: 'Rappel : Le projet de développement web est à rendre pour lundi prochain. N\'oubliez pas de tester votre code avant de soumettre !',
+      content:
+          'Rappel : Le projet de développement web est à rendre pour lundi prochain. N\'oubliez pas de tester votre code avant de soumettre !',
       createdAt: DateTime.now().subtract(const Duration(hours: 5)),
       likeCount: 34,
       commentCount: 8,
@@ -233,7 +237,8 @@ class MockData {
       id: 'post_3',
       author: users[1],
       community: communities[1],
-      content: 'Match de football ce mercredi à 18h sur le terrain principal. Qui est partant ? ⚽',
+      content:
+          'Match de football ce mercredi à 18h sur le terrain principal. Qui est partant ? ⚽',
       imageUrls: ['https://picsum.photos/seed/post3/800/600'],
       createdAt: DateTime.now().subtract(const Duration(hours: 8)),
       likeCount: 45,
@@ -244,7 +249,8 @@ class MockData {
       id: 'post_4',
       author: currentUser,
       community: communities[3],
-      content: 'Je viens de terminer mon app Flutter avec Riverpod. Quelqu\'un a des retours sur les bonnes pratiques d\'architecture ?',
+      content:
+          'Je viens de terminer mon app Flutter avec Riverpod. Quelqu\'un a des retours sur les bonnes pratiques d\'architecture ?',
       createdAt: DateTime.now().subtract(const Duration(hours: 12)),
       likeCount: 12,
       commentCount: 7,
@@ -254,8 +260,12 @@ class MockData {
       id: 'post_5',
       author: users[3],
       community: communities[4],
-      content: 'Sortie photo ce weekend au parc de la ville. Rendez-vous samedi 10h à l\'entrée principale 📸',
-      imageUrls: ['https://picsum.photos/seed/post5/800/600', 'https://picsum.photos/seed/post5_2/800/600'],
+      content:
+          'Sortie photo ce weekend au parc de la ville. Rendez-vous samedi 10h à l\'entrée principale 📸',
+      imageUrls: [
+        'https://picsum.photos/seed/post5/800/600',
+        'https://picsum.photos/seed/post5_2/800/600'
+      ],
       createdAt: DateTime.now().subtract(const Duration(days: 1)),
       likeCount: 28,
       commentCount: 11,
@@ -265,7 +275,8 @@ class MockData {
       id: 'post_6',
       author: users[2],
       community: communities[5],
-      content: 'Nouvelle série d\'exercices disponible sur l\'espace cours. Bon courage à tous !',
+      content:
+          'Nouvelle série d\'exercices disponible sur l\'espace cours. Bon courage à tous !',
       createdAt: DateTime.now().subtract(const Duration(days: 1, hours: 6)),
       likeCount: 56,
       commentCount: 4,
@@ -275,7 +286,8 @@ class MockData {
       id: 'post_video_1',
       author: users[1],
       community: communities[1],
-      content: 'Regardez les highlights du dernier match! 🎥⚽ Quelle ambiance incroyable !',
+      content:
+          'Regardez les highlights du dernier match! 🎥⚽ Quelle ambiance incroyable !',
       videoUrl: 'video_highlights_match',
       createdAt: DateTime.now().subtract(const Duration(hours: 3)),
       likeCount: 156,
@@ -286,7 +298,8 @@ class MockData {
       id: 'post_video_2',
       author: users[4],
       community: communities[2],
-      content: '🎬 Teaser de la soirée d\'intégration ! Retrouvez l\'ambiance de l\'année dernière et préparez-vous pour cette année !',
+      content:
+          '🎬 Teaser de la soirée d\'intégration ! Retrouvez l\'ambiance de l\'année dernière et préparez-vous pour cette année !',
       videoUrl: 'video_bde_teaser',
       createdAt: DateTime.now().subtract(const Duration(hours: 6)),
       likeCount: 203,
@@ -298,7 +311,8 @@ class MockData {
       id: 'post_video_3',
       author: users[3],
       community: communities[4],
-      content: 'Tutoriel : Comment réussir vos photos en golden hour 📸✨ Partagez vos meilleurs clichés !',
+      content:
+          'Tutoriel : Comment réussir vos photos en golden hour 📸✨ Partagez vos meilleurs clichés !',
       videoUrl: 'video_photo_tutorial',
       createdAt: DateTime.now().subtract(const Duration(hours: 10)),
       likeCount: 89,
@@ -381,8 +395,10 @@ class MockData {
 
   // Messages per conversation (generated for UI mock)
   static List<Message> getMessagesForConversation(String conversationId) {
-    final conv = conversations.firstWhere((c) => c.id == conversationId, orElse: () => conversations.first);
-    final other = conv.participants.firstWhere((u) => u.id != currentUser.id, orElse: () => currentUser);
+    final conv = conversations.firstWhere((c) => c.id == conversationId,
+        orElse: () => conversations.first);
+    final other = conv.participants
+        .firstWhere((u) => u.id != currentUser.id, orElse: () => currentUser);
     final now = DateTime.now();
     // generate 6 messages alternating
     return List.generate(6, (i) {
@@ -390,7 +406,9 @@ class MockData {
       return Message(
         id: 'msg_${conversationId}_$i',
         sender: isMe ? currentUser : other,
-        content: isMe ? 'Message mock ${i + 1} de moi' : 'Réponse mock ${i + 1} de ${other.firstName}',
+        content: isMe
+            ? 'Message mock ${i + 1} de moi'
+            : 'Réponse mock ${i + 1} de ${other.firstName}',
         timestamp: now.subtract(Duration(minutes: (i + 1) * 7)),
         type: MessageType.text,
         status: isMe ? MessageStatus.read : MessageStatus.delivered,
@@ -405,7 +423,8 @@ class MockData {
     Event(
       id: 'event_1',
       title: 'Soirée d\'intégration 2024',
-      description: 'La grande soirée d\'intégration du campus ! Musique, animations, et rencontres. Venez nombreux pour démarrer l\'année en beauté !',
+      description:
+          'La grande soirée d\'intégration du campus ! Musique, animations, et rencontres. Venez nombreux pour démarrer l\'année en beauté !',
       startTime: DateTime.now().add(const Duration(days: 5, hours: 20)),
       endTime: DateTime.now().add(const Duration(days: 6, hours: 2)),
       location: 'Salle des fêtes - Campus Principal',
@@ -418,7 +437,8 @@ class MockData {
     Event(
       id: 'event_2',
       title: 'Tournoi de Football Inter-Promo',
-      description: 'Tournoi amical entre les différentes promotions. Inscriptions par équipe de 7 joueurs.',
+      description:
+          'Tournoi amical entre les différentes promotions. Inscriptions par équipe de 7 joueurs.',
       startTime: DateTime.now().add(const Duration(days: 2, hours: 14)),
       endTime: DateTime.now().add(const Duration(days: 2, hours: 18)),
       location: 'Terrain de sport',
@@ -431,7 +451,8 @@ class MockData {
     Event(
       id: 'event_3',
       title: 'Conférence : IA et Éthique',
-      description: 'Conférence sur les enjeux éthiques de l\'intelligence artificielle avec des experts du domaine.',
+      description:
+          'Conférence sur les enjeux éthiques de l\'intelligence artificielle avec des experts du domaine.',
       startTime: DateTime.now().add(const Duration(days: 10, hours: 10)),
       endTime: DateTime.now().add(const Duration(days: 10, hours: 12)),
       location: 'Amphithéâtre A',
@@ -444,7 +465,8 @@ class MockData {
     Event(
       id: 'event_4',
       title: 'Atelier Photographie Portrait',
-      description: 'Apprenez les techniques de portrait avec un photographe professionnel.',
+      description:
+          'Apprenez les techniques de portrait avec un photographe professionnel.',
       startTime: DateTime.now().add(const Duration(days: 7, hours: 15)),
       endTime: DateTime.now().add(const Duration(days: 7, hours: 18)),
       location: 'Studio Photo - Bâtiment C',
@@ -457,7 +479,8 @@ class MockData {
     Event(
       id: 'event_5',
       title: 'Hackathon 48h',
-      description: 'Hackathon de 48h sur le thème du développement durable. Formez vos équipes et venez coder !',
+      description:
+          'Hackathon de 48h sur le thème du développement durable. Formez vos équipes et venez coder !',
       startTime: DateTime.now().add(const Duration(days: 15)),
       endTime: DateTime.now().add(const Duration(days: 17)),
       location: 'Salle Informatique - Bâtiment B',
@@ -470,7 +493,8 @@ class MockData {
     Event(
       id: 'event_6',
       title: 'Journée Portes Ouvertes',
-      description: 'Venez découvrir notre campus et rencontrer les étudiants et professeurs.',
+      description:
+          'Venez découvrir notre campus et rencontrer les étudiants et professeurs.',
       startTime: DateTime.now().subtract(const Duration(days: 5)),
       endTime: DateTime.now().subtract(const Duration(days: 5, hours: -8)),
       location: 'Campus Principal',

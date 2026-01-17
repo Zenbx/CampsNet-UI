@@ -28,6 +28,11 @@ class _MainLayoutState extends State<MainLayout> {
       route: '/communities',
     ),
     NavigationItem(
+      icon: LucideIcons.activity, // Pulse icon
+      label: 'Pulse',
+      route: '/pulse',
+    ),
+    NavigationItem(
       icon: LucideIcons.calendar,
       label: 'Événements',
       route: '/events',
@@ -51,7 +56,8 @@ class _MainLayoutState extends State<MainLayout> {
     super.didChangeDependencies();
     // Update selected index based on current route
     final currentRoute = GoRouterState.of(context).uri.path;
-    final index = _navItems.indexWhere((item) => item.route.startsWith(currentRoute));
+    final index =
+        _navItems.indexWhere((item) => item.route.startsWith(currentRoute));
     if (index != -1 && index != _selectedIndex) {
       setState(() {
         _selectedIndex = index;
@@ -155,7 +161,8 @@ class _MainLayoutState extends State<MainLayout> {
                         item.label,
                         style: TextStyle(
                           fontSize: 11,
-                          fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                          fontWeight:
+                              isSelected ? FontWeight.w600 : FontWeight.w400,
                           color: isSelected
                               ? colorScheme.primary
                               : (isDark

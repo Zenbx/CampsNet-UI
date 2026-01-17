@@ -5,7 +5,6 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/mocks/mock_data.dart';
 import '../../../data/models/community.dart';
-import '../widgets/community_hero_card.dart';
 import '../widgets/category_chip.dart';
 import '../../../shared/widgets/loading_wrapper.dart';
 
@@ -43,15 +42,13 @@ class _CommunitiesScreenState extends State<CommunitiesScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+      backgroundColor:
+          isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
       body: LoadingWrapper(
         child: CustomScrollView(
           slivers: [
-            // Premium App Bar
+            // Clean App Bar
             _buildAppBar(context, isDark),
-
-            // Stats Header
-            if (!_isSearchActive) _buildStatsHeader(context, isDark),
 
             // Category Filters
             if (!_isSearchActive) _buildCategoryFilters(context),
@@ -63,7 +60,7 @@ class _CommunitiesScreenState extends State<CommunitiesScreen> {
               ),
 
             if (!_isSearchActive && _myCommunities.isNotEmpty)
-              _buildMyCommunitiesGrid(),
+              _buildMyCommunitiesList(isDark), // Changed to List
 
             // Discover Section
             if (!_isSearchActive)
@@ -71,10 +68,12 @@ class _CommunitiesScreenState extends State<CommunitiesScreen> {
                 child: _buildSectionTitle(context, 'Découvrir', isDark),
               ),
 
-            if (!_isSearchActive) _buildDiscoverList(),
+            if (!_isSearchActive) _buildDiscoverList(isDark),
 
             // Empty state
-            if (!_isSearchActive && _myCommunities.isEmpty && _popularCommunities.isEmpty)
+            if (!_isSearchActive &&
+                _myCommunities.isEmpty &&
+                _popularCommunities.isEmpty)
               SliverFillRemaining(
                 child: _buildEmptyState(context),
               ),
@@ -89,40 +88,18 @@ class _CommunitiesScreenState extends State<CommunitiesScreen> {
     return SliverAppBar(
       floating: true,
       pinned: true,
-      expandedHeight: _isSearchActive ? 0 : 120,
-      backgroundColor: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
+      backgroundColor:
+          isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+      surfaceTintColor:
+          isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
       elevation: 0,
-      flexibleSpace: _isSearchActive
-          ? null
-          : FlexibleSpaceBar(
-              titlePadding: const EdgeInsets.only(left: AppSpacing.md, bottom: AppSpacing.md),
-              title: Text(
-                'Communautés',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
-                    ),
-              ),
-              background: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      AppColors.amberSignature.withValues(alpha: 0.1),
-                      Colors.transparent,
-                    ],
-                  ),
-                ),
-              ),
-            ),
       title: _isSearchActive
           ? TextField(
               controller: _searchController,
               autofocus: true,
               style: Theme.of(context).textTheme.bodyLarge,
               decoration: InputDecoration(
-                hintText: 'Rechercher une communauté...',
+                hintText: 'Rechercher...',
                 border: InputBorder.none,
                 hintStyle: TextStyle(
                   color: isDark
@@ -131,125 +108,33 @@ class _CommunitiesScreenState extends State<CommunitiesScreen> {
                 ),
               ),
             )
-          : null,
-      leading: _isSearchActive
-          ? IconButton(
-              icon: const Icon(LucideIcons.arrowLeft),
-              onPressed: () {
-                setState(() {
-                  _isSearchActive = false;
-                  _searchController.clear();
-                });
-              },
-            )
-          : null,
+          : Text(
+              'Communautés',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: isDark
+                        ? AppColors.textPrimaryDark
+                        : AppColors.textPrimaryLight,
+                  ),
+            ),
       actions: [
-        if (!_isSearchActive)
-          IconButton(
-            icon: const Icon(LucideIcons.search),
-            onPressed: () {
-              setState(() {
-                _isSearchActive = true;
-              });
-            },
+        IconButton(
+          icon: Icon(
+            _isSearchActive ? LucideIcons.x : LucideIcons.search,
+            color:
+                isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
           ),
-        if (_isSearchActive)
-          IconButton(
-            icon: const Icon(LucideIcons.x),
-            onPressed: () {
-              if (_searchController.text.isEmpty) {
-                setState(() {
-                  _isSearchActive = false;
-                });
-              } else {
+          onPressed: () {
+            setState(() {
+              if (_isSearchActive && _searchController.text.isNotEmpty) {
                 _searchController.clear();
+              } else {
+                _isSearchActive = !_isSearchActive;
               }
-            },
-          ),
-        const SizedBox(width: AppSpacing.xs),
-      ],
-    );
-  }
-
-  Widget _buildStatsHeader(BuildContext context, bool isDark) {
-    final totalCommunities = MockData.communities.length;
-    final myCommunities = MockData.communities.take(4).length;
-
-    return SliverToBoxAdapter(
-      child: Container(
-        margin: const EdgeInsets.all(AppSpacing.md),
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              AppColors.amberSignature.withValues(alpha: 0.2),
-              AppColors.secondaryDark.withValues(alpha: 0.2),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: AppRadius.radiusLG,
-          border: Border.all(
-            color: AppColors.amberSignature.withValues(alpha: 0.3),
-            width: 1,
-          ),
+            });
+          },
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _buildStatItem(
-              context,
-              icon: LucideIcons.users,
-              value: myCommunities.toString(),
-              label: 'Rejointes',
-              isDark: isDark,
-            ),
-            Container(
-              height: 40,
-              width: 1,
-              color: AppColors.amberSignature.withValues(alpha: 0.3),
-            ),
-            _buildStatItem(
-              context,
-              icon: LucideIcons.compass,
-              value: totalCommunities.toString(),
-              label: 'Disponibles',
-              isDark: isDark,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildStatItem(
-    BuildContext context, {
-    required IconData icon,
-    required String value,
-    required String label,
-    required bool isDark,
-  }) {
-    return Column(
-      children: [
-        Icon(
-          icon,
-          size: 28,
-          color: AppColors.amberSignature,
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          value,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
-              ),
-        ),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-              ),
-        ),
+        const SizedBox(width: AppSpacing.sm),
       ],
     );
   }
@@ -257,8 +142,8 @@ class _CommunitiesScreenState extends State<CommunitiesScreen> {
   Widget _buildCategoryFilters(BuildContext context) {
     return SliverToBoxAdapter(
       child: Container(
-        height: 50,
-        margin: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+        height: 40,
+        margin: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
         child: ListView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
@@ -316,48 +201,28 @@ class _CommunitiesScreenState extends State<CommunitiesScreen> {
 
   Widget _buildSectionTitle(BuildContext context, String title, bool isDark) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.lg, AppSpacing.md, AppSpacing.md),
-      child: Row(
-        children: [
-          Container(
-            width: 4,
-            height: 24,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.amberSignature, AppColors.amberDark],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-              borderRadius: AppRadius.radiusFull,
+      padding: const EdgeInsets.fromLTRB(
+          AppSpacing.md, AppSpacing.lg, AppSpacing.md, AppSpacing.sm),
+      child: Text(
+        title,
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: isDark
+                  ? AppColors.textPrimaryDark
+                  : AppColors.textPrimaryLight,
             ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
-                ),
-          ),
-        ],
       ),
     );
   }
 
-  Widget _buildMyCommunitiesGrid() {
+  Widget _buildMyCommunitiesList(bool isDark) {
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      sliver: SliverGrid(
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: AppSpacing.md,
-          mainAxisSpacing: AppSpacing.md,
-          childAspectRatio: 0.75,
-        ),
+      sliver: SliverList(
         delegate: SliverChildBuilderDelegate(
           (context, index) {
             final community = _myCommunities[index];
-            return CommunityHeroCard(community: community);
+            return _buildCommunityListItem(context, community, isDark);
           },
           childCount: _myCommunities.length,
         ),
@@ -365,19 +230,81 @@ class _CommunitiesScreenState extends State<CommunitiesScreen> {
     );
   }
 
-  Widget _buildDiscoverList() {
+  Widget _buildDiscoverList(bool isDark) {
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       sliver: SliverList(
         delegate: SliverChildBuilderDelegate(
           (context, index) {
             final community = _popularCommunities[index];
-            return Container(
-              margin: const EdgeInsets.only(bottom: AppSpacing.md),
-              child: CommunityHeroCard(community: community),
-            );
+            return _buildCommunityListItem(context, community, isDark);
           },
           childCount: _popularCommunities.length,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCommunityListItem(
+      BuildContext context, Community community, bool isDark) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: InkWell(
+        onTap: () => context.push('/communities/${community.id}'),
+        borderRadius: AppRadius.radiusMD,
+        child: Row(
+          children: [
+            // Avatar
+            Container(
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(
+                color: isDark
+                    ? AppColors.surfaceElevatedDark
+                    : AppColors.surfaceElevatedLight,
+                shape: BoxShape.circle,
+                image: community.imageUrl != null
+                    ? DecorationImage(
+                        image: NetworkImage(community.imageUrl!),
+                        fit: BoxFit.cover)
+                    : null,
+              ),
+              child: community.imageUrl == null
+                  ? Icon(LucideIcons.users,
+                      color: isDark
+                          ? AppColors.textSecondaryDark
+                          : AppColors.textSecondaryLight)
+                  : null,
+            ),
+            const SizedBox(width: AppSpacing.md),
+            // Info
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    community.name,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${community.memberCount} membres',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            // Action Icon
+            Icon(
+              LucideIcons.chevronRight,
+              size: 20,
+              color: isDark
+                  ? AppColors.textDisabledDark
+                  : AppColors.textDisabledLight,
+            ),
+          ],
         ),
       ),
     );
@@ -390,35 +317,15 @@ class _CommunitiesScreenState extends State<CommunitiesScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              padding: const EdgeInsets.all(AppSpacing.xl),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.amberSignature.withValues(alpha: 0.2),
-                    AppColors.secondaryDark.withValues(alpha: 0.2),
-                  ],
-                ),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                LucideIcons.users,
-                size: 64,
-                color: AppColors.amberSignature,
-              ),
+            Icon(
+              LucideIcons.users,
+              size: 48,
+              color: Theme.of(context).colorScheme.secondary.withOpacity(0.5),
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.md),
             Text(
               'Aucune communauté trouvée',
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              'Créez une communauté ou explorez les catégories pour commencer.',
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context).textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
           ],
@@ -428,59 +335,10 @@ class _CommunitiesScreenState extends State<CommunitiesScreen> {
   }
 
   Widget _buildFAB(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.amberSignature, AppColors.amberDark],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(28),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.amberSignature.withValues(alpha: 0.5),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () => context.push('/communities/create'),
-          borderRadius: BorderRadius.circular(28),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryDark.withValues(alpha: 0.2),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    LucideIcons.plus,
-                    size: 20,
-                    color: AppColors.primaryDark,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                const Text(
-                  'Créer',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.primaryDark,
-                    letterSpacing: 0.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+    return FloatingActionButton(
+      onPressed: () => context.push('/communities/create'),
+      backgroundColor: AppColors.amberSignature,
+      child: const Icon(LucideIcons.plus, color: Colors.white),
     );
   }
 

@@ -19,9 +19,9 @@ class AddMemberScreen extends StatelessWidget {
         child: Column(
           children: [
             CampusInput(
-              label: 'Email Institutionnel',
-              hint: 'Entrez l\'email du membre à ajouter',
-              prefixIcon: const Icon(LucideIcons.mail, size: 20),
+              label: 'Pseudo',
+              hint: 'Entrez le pseudo du membre à ajouter',
+              prefixIcon: const Icon(LucideIcons.user, size: 20),
             ),
             const SizedBox(height: AppSpacing.lg),
             CampusButton(

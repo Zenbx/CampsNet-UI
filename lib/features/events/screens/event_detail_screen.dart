@@ -19,25 +19,11 @@ class EventDetailScreen extends StatefulWidget {
 
 class _EventDetailScreenState extends State<EventDetailScreen> {
   final ScrollController _scrollController = ScrollController();
-  double _scrollOffset = 0.0;
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController.addListener(_onScroll);
-  }
 
   @override
   void dispose() {
-    _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
-  }
-
-  void _onScroll() {
-    setState(() {
-      _scrollOffset = _scrollController.offset;
-    });
   }
 
   @override
@@ -46,471 +32,271 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textTheme = Theme.of(context).textTheme;
     final dateFormat = DateFormat('EEEE d MMMM yyyy, HH:mm', 'fr_FR');
-    final parallaxOffset = _scrollOffset * 0.5;
 
     return Scaffold(
+      backgroundColor:
+          isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
       body: LoadingWrapper(
         child: CustomScrollView(
           controller: _scrollController,
-        slivers: [
-          SliverAppBar(
-            expandedHeight: 320,
-            pinned: true,
-            flexibleSpace: FlexibleSpaceBar(
-              title: Text(
-                event.title,
-                style: const TextStyle(
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                  shadows: [
-                    Shadow(
-                      blurRadius: 8,
-                      color: Colors.black54,
+          slivers: [
+            // Clean Image Header
+            SliverAppBar(
+              expandedHeight: 240,
+              pinned: true,
+              backgroundColor:
+                  isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+              surfaceTintColor:
+                  isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+              leading: IconButton(
+                icon: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: isDark ? Colors.black54 : Colors.white70,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(LucideIcons.arrowLeft, size: 20),
+                ),
+                onPressed: () => context.pop(),
+              ),
+              actions: [
+                IconButton(
+                  icon: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: isDark ? Colors.black54 : Colors.white70,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(LucideIcons.share, size: 20),
+                  ),
+                  onPressed: () {},
+                ),
+                PopupMenuButton<String>(
+                  icon: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: isDark ? Colors.black54 : Colors.white70,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(LucideIcons.moreVertical, size: 20),
+                  ),
+                  onSelected: (value) {
+                    if (value == 'edit') {
+                      context.push('/events/${event.id}/edit');
+                    }
+                  },
+                  itemBuilder: (_) => [
+                    const PopupMenuItem(value: 'edit', child: Text('Modifier')),
+                    const PopupMenuItem(
+                        value: 'report', child: Text('Signaler')),
+                  ],
+                ),
+                const SizedBox(width: 8),
+              ],
+              flexibleSpace: FlexibleSpaceBar(
+                background: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Container(
+                      color: _getCategoryColor(event.category).withOpacity(0.1),
+                    ),
+                    Center(
+                      child: Icon(
+                        _getCategoryIcon(event.category),
+                        size: 96,
+                        color:
+                            _getCategoryColor(event.category).withOpacity(0.3),
+                      ),
+                    ),
+                    // Gradient overlay at bottom for title blend if needed, kept subtle
+                    Positioned(
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      height: 80,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              (isDark
+                                      ? AppColors.backgroundDark
+                                      : AppColors.backgroundLight)
+                                  .withOpacity(0),
+                              (isDark
+                                  ? AppColors.backgroundDark
+                                  : AppColors.backgroundLight),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
               ),
-              background: Stack(
-                children: [
-                  // Parallax gradient background
-                  Transform.translate(
-                    offset: Offset(0, -parallaxOffset),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            _getCategoryColor(event.category),
-                            _getCategoryColor(event.category).withValues(alpha: 0.7),
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // Category icon watermark
-                  Positioned(
-                    top: 40,
-                    right: -30,
-                    child: Icon(
-                      _getCategoryIcon(event.category),
-                      size: 180,
-                      color: Colors.white.withValues(alpha: 0.1),
-                    ),
-                  ),
-
-                  // Dark gradient overlay
-                  Positioned.fill(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            Colors.transparent,
-                            Colors.black.withValues(alpha: 0.7),
-                          ],
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
             ),
-            actions: [
-              IconButton(onPressed: () {}, icon: const Icon(LucideIcons.share)),
-              PopupMenuButton<String>(
-                onSelected: (value) {
-                  if (value == 'edit') {
-                    context.push('/events/${event.id}/edit');
-                  } else if (value == 'report') {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Signalement envoyé (mock)')));
-                  }
-                },
-                itemBuilder: (_) => [
-                  const PopupMenuItem(value: 'edit', child: Text('Modifier')),
-                  const PopupMenuItem(value: 'report', child: Text('Signaler')),
-                ],
-              ),
-            ],
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: AppSpacing.paddingLG,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: AppSpacing.md),
 
-                  // Category chip and register button
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.md,
-                          vertical: AppSpacing.sm,
-                        ),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              _getCategoryColor(event.category).withValues(alpha: 0.3),
-                              _getCategoryColor(event.category).withValues(alpha: 0.1),
-                            ],
-                          ),
-                          borderRadius: AppRadius.radiusFull,
-                          border: Border.all(
-                            color: _getCategoryColor(event.category),
-                            width: 1.5,
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              _getCategoryIcon(event.category),
-                              size: 16,
-                              color: _getCategoryColor(event.category),
-                            ),
-                            const SizedBox(width: AppSpacing.xs),
-                            Text(
-                              event.category.displayName,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                color: _getCategoryColor(event.category),
-                              ),
-                            ),
-                          ],
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Category Badge
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color:
+                            _getCategoryColor(event.category).withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: _getCategoryColor(event.category)
+                              .withOpacity(0.3),
                         ),
                       ),
-                      const Spacer(),
-                      Container(
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [AppColors.amberSignature, AppColors.amberDark],
-                          ),
-                          borderRadius: AppRadius.radiusMD,
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.amberSignature.withValues(alpha: 0.4),
-                              blurRadius: 12,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () {},
-                            borderRadius: AppRadius.radiusMD,
-                            child: const Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: AppSpacing.lg,
-                                vertical: AppSpacing.md,
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(LucideIcons.userPlus, size: 18, color: AppColors.primaryDark),
-                                  SizedBox(width: AppSpacing.sm),
-                                  Text(
-                                    'S\'inscrire',
-                                    style: TextStyle(
-                                      fontFamily: 'Poppins',
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.primaryDark,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                      child: Text(
+                        event.category.displayName,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: _getCategoryColor(event.category),
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-
-                  // Event info cards
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildInfoCard(
-                          icon: LucideIcons.calendar,
-                          title: 'Date & Heure',
-                          content: dateFormat.format(event.startTime),
-                          isDark: isDark,
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: _buildInfoCard(
-                          icon: LucideIcons.users,
-                          title: 'Participants',
-                          content: event.maxCapacity != null
-                              ? '${event.participantCount}/${event.maxCapacity}'
-                              : '${event.participantCount}',
-                          isDark: isDark,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-
-                  _buildInfoCard(
-                    icon: LucideIcons.mapPin,
-                    title: 'Localisation',
-                    content: event.location,
-                    isDark: isDark,
-                  ),
-
-                  const SizedBox(height: AppSpacing.xl),
-
-                  // Description section
-                  Text(
-                    'Description',
-                    style: textTheme.titleLarge?.copyWith(
-                      fontFamily: 'Poppins',
-                      fontWeight: FontWeight.w700,
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Container(
-                    padding: AppSpacing.paddingMD,
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? AppColors.surfaceDark
-                          : AppColors.surfaceLight,
-                      borderRadius: AppRadius.radiusMD,
-                      border: Border.all(
+
+                    const SizedBox(height: AppSpacing.md),
+
+                    // Title
+                    Text(
+                      event.title,
+                      style: textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: AppSpacing.lg),
+
+                    // Key Info Row (Date, Location, Participants)
+                    Container(
+                      padding: const EdgeInsets.all(AppSpacing.md),
+                      decoration: BoxDecoration(
                         color: isDark
-                            ? AppColors.amberSignature.withValues(alpha: 0.2)
-                            : AppColors.amberDark.withValues(alpha: 0.1),
+                            ? AppColors.surfaceElevatedDark
+                            : AppColors.surfaceElevatedLight,
+                        borderRadius: AppRadius.radiusMD,
+                        border: Border.all(
+                          color: isDark
+                              ? AppColors.dividerDark
+                              : AppColors.dividerLight,
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          _buildDetailRow(
+                            context,
+                            LucideIcons.calendar,
+                            dateFormat.format(event.startTime),
+                            highlight: true,
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 8),
+                            child: Divider(height: 1),
+                          ),
+                          _buildDetailRow(
+                            context,
+                            LucideIcons.mapPin,
+                            event.location,
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 8),
+                            child: Divider(height: 1),
+                          ),
+                          _buildDetailRow(
+                            context,
+                            LucideIcons.users,
+                            '${event.participantCount} participants',
+                          ),
+                        ],
                       ),
                     ),
-                    child: Text(
+
+                    const SizedBox(height: AppSpacing.xl),
+
+                    // Description
+                    Text(
+                      'À propos',
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
                       event.description,
-                      style: textTheme.bodyMedium?.copyWith(height: 1.5),
+                      style: textTheme.bodyMedium?.copyWith(height: 1.6),
                     ),
-                  ),
 
-                  const SizedBox(height: AppSpacing.xl),
+                    const SizedBox(height: AppSpacing.xl),
 
-                  // Participants section
-                  Text(
-                    'Participants (${event.participantCount})',
-                    style: textTheme.titleLarge?.copyWith(
-                      fontFamily: 'Poppins',
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  SizedBox(
-                    height: 80,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: event.participantCount > 8 ? 8 : event.participantCount,
-                      itemBuilder: (context, index) {
-                        return Container(
-                          width: 64,
-                          margin: const EdgeInsets.only(right: AppSpacing.sm),
-                          child: Column(
-                            children: [
-                              Container(
-                                width: 56,
-                                height: 56,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      AppColors.amberSignature.withValues(alpha: 0.6),
-                                      AppColors.secondaryDark.withValues(alpha: 0.6),
-                                    ],
-                                  ),
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: AppColors.amberSignature.withValues(alpha: 0.5),
-                                    width: 2,
-                                  ),
-                                ),
-                                child: const Icon(
-                                  LucideIcons.user,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                'User ${index + 1}',
-                                style: textTheme.bodySmall,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
+                    // Action Button (Sticky-ish feel at bottom of content)
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: FilledButton(
+                        onPressed: () {},
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.amberSignature,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: AppRadius.radiusMD,
                           ),
-                        );
-                      },
-                    ),
-                  ),
-
-                  if (event.status == EventStatus.completed)
-                    _buildFeedbackSection(context, isDark, textTheme),
-                  const SizedBox(height: AppSpacing.xl),
-                ],
-              ),
-            ),
-          ),
-        ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildInfoCard({
-    required IconData icon,
-    required String title,
-    required String content,
-    required bool isDark,
-  }) {
-    return Container(
-      padding: AppSpacing.paddingMD,
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
-        borderRadius: AppRadius.radiusMD,
-        border: Border.all(
-          color: isDark
-              ? AppColors.amberSignature.withValues(alpha: 0.2)
-              : AppColors.amberDark.withValues(alpha: 0.1),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                icon,
-                size: 18,
-                color: isDark ? AppColors.amberSignature : AppColors.amberDark,
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: isDark
-                      ? AppColors.textSecondaryDark
-                      : AppColors.textSecondaryLight,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            content,
-            style: const TextStyle(
-              fontFamily: 'JetBrainsMono',
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildFeedbackSection(BuildContext context, bool isDark, TextTheme textTheme) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(height: AppSpacing.xl),
-        const Divider(),
-        const SizedBox(height: AppSpacing.xl),
-        Text(
-          'Votre avis',
-          style: textTheme.titleLarge?.copyWith(
-            fontFamily: 'Poppins',
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Container(
-          padding: AppSpacing.paddingLG,
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.surfaceDark : AppColors.surfaceLight,
-            borderRadius: AppRadius.radiusMD,
-            border: Border.all(
-              color: isDark
-                  ? AppColors.amberSignature.withValues(alpha: 0.2)
-                  : AppColors.amberDark.withValues(alpha: 0.1),
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'Notez cet événement',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Row(
-                children: List.generate(
-                  5,
-                  (index) => IconButton(
-                    icon: Icon(
-                      LucideIcons.star,
-                      color: index < 4
-                          ? AppColors.amberSignature
-                          : (isDark ? AppColors.textDisabledDark : AppColors.textDisabledLight),
-                    ),
-                    onPressed: () {},
-                  ),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              const TextField(
-                decoration: InputDecoration(
-                  labelText: 'Votre commentaire',
-                  border: OutlineInputBorder(),
-                ),
-                maxLines: 3,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Align(
-                alignment: Alignment.centerRight,
-                child: Container(
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [AppColors.amberSignature, AppColors.amberDark],
-                    ),
-                    borderRadius: AppRadius.radiusMD,
-                  ),
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: () {},
-                      borderRadius: AppRadius.radiusMD,
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: AppSpacing.lg,
-                          vertical: AppSpacing.md,
                         ),
-                        child: Text(
-                          'Envoyer',
+                        child: const Text(
+                          'S\'inscrire',
                           style: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primaryDark,
-                          ),
+                              fontSize: 16, fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
-                  ),
+
+                    const SizedBox(height: AppSpacing.xl),
+                  ],
                 ),
               ),
-            ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDetailRow(BuildContext context, IconData icon, String text,
+      {bool highlight = false}) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Row(
+      children: [
+        Icon(
+          icon,
+          size: 20,
+          color: highlight
+              ? AppColors.amberSignature
+              : (isDark
+                  ? AppColors.textSecondaryDark
+                  : AppColors.textSecondaryLight),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: highlight ? FontWeight.w600 : FontWeight.normal,
+              color: isDark
+                  ? AppColors.textPrimaryDark
+                  : AppColors.textPrimaryLight,
+            ),
           ),
         ),
       ],

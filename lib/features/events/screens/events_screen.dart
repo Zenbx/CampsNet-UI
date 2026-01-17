@@ -45,9 +45,8 @@ class _EventsScreenState extends State<EventsScreen>
   }
 
   List<Event> get _upcomingEvents {
-    final events = MockData.events
-        .where((e) => e.status == EventStatus.upcoming)
-        .toList();
+    final events =
+        MockData.events.where((e) => e.status == EventStatus.upcoming).toList();
     return _filterByCategory(events);
   }
 
@@ -70,15 +69,18 @@ class _EventsScreenState extends State<EventsScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final totalUpcoming = MockData.events.where((e) => e.status == EventStatus.upcoming).length;
-    const myEventsCount = 2; // Mock
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Événements'),
+        centerTitle: false,
+        backgroundColor:
+            isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        elevation: 0,
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: isDark ? AppColors.amberSignature : AppColors.amberDark,
+          indicatorColor:
+              isDark ? AppColors.amberSignature : AppColors.amberDark,
           labelColor: isDark ? AppColors.amberSignature : AppColors.amberDark,
           unselectedLabelColor: isDark
               ? AppColors.textSecondaryDark
@@ -93,53 +95,10 @@ class _EventsScreenState extends State<EventsScreen>
       body: LoadingWrapper(
         child: Column(
           children: [
-            // Stats header
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(AppSpacing.md),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.amberSignature.withValues(alpha: 0.2),
-                    AppColors.secondaryDark.withValues(alpha: 0.2),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _buildStatItem(
-                      icon: LucideIcons.calendar,
-                      value: '$totalUpcoming',
-                      label: 'À venir',
-                      isDark: isDark,
-                    ),
-                  ),
-                  Container(
-                    width: 1,
-                    height: 40,
-                    color: isDark
-                        ? AppColors.amberSignature.withValues(alpha: 0.2)
-                        : AppColors.amberDark.withValues(alpha: 0.2),
-                  ),
-                  Expanded(
-                    child: _buildStatItem(
-                      icon: LucideIcons.checkCircle,
-                      value: '$myEventsCount',
-                      label: 'Inscrits',
-                      isDark: isDark,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
             // Category filters
             Container(
-              height: 56,
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+              height: 40,
+              margin: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
@@ -170,102 +129,10 @@ class _EventsScreenState extends State<EventsScreen>
           ],
         ),
       ),
-      floatingActionButton: _buildCreateButton(context, isDark),
-    );
-  }
-
-  Widget _buildStatItem({
-    required IconData icon,
-    required String value,
-    required String label,
-    required bool isDark,
-  }) {
-    return Column(
-      children: [
-        Icon(
-          icon,
-          size: 20,
-          color: isDark ? AppColors.amberSignature : AppColors.amberDark,
-        ),
-        const SizedBox(height: 4),
-        Text(
-          value,
-          style: TextStyle(
-            fontFamily: 'JetBrainsMono',
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: isDark ? AppColors.amberSignature : AppColors.amberDark,
-          ),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: isDark
-                ? AppColors.textSecondaryDark
-                : AppColors.textSecondaryLight,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCreateButton(BuildContext context, bool isDark) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.amberSignature, AppColors.amberDark],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(28),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.amberSignature.withValues(alpha: 0.5),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () => context.push('/events/create'),
-          borderRadius: BorderRadius.circular(28),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.md,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryDark.withValues(alpha: 0.3),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    LucideIcons.plus,
-                    size: 20,
-                    color: AppColors.primaryDark,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                const Text(
-                  'Créer',
-                  style: TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.primaryDark,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => context.push('/events/create'),
+        backgroundColor: AppColors.amberSignature,
+        child: const Icon(LucideIcons.plus, color: Colors.white),
       ),
     );
   }
@@ -297,15 +164,11 @@ class _EventsScreenState extends State<EventsScreen>
       );
     }
 
-    return GridView.builder(
+    return ListView.separated(
       padding: const EdgeInsets.all(AppSpacing.md),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 0.7,
-        crossAxisSpacing: AppSpacing.md,
-        mainAxisSpacing: AppSpacing.md,
-      ),
       itemCount: events.length,
+      separatorBuilder: (context, index) =>
+          const SizedBox(height: AppSpacing.lg),
       itemBuilder: (context, index) {
         return EventHeroCard(
           event: events[index],

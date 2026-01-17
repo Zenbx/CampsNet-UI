@@ -21,7 +21,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
-  
+
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
   bool _acceptTerms = false;
@@ -134,18 +134,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: AppSpacing.md),
 
                 // Email
+                // Pseudo
                 CampusInput(
-                  label: 'Email institutionnel',
-                  hint: 'votre.nom@campus.edu',
+                  label: 'Pseudo',
+                  hint: 'Votre pseudo',
                   controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  prefixIcon: const Icon(LucideIcons.mail, size: 20),
+                  keyboardType: TextInputType.text,
+                  prefixIcon: const Icon(LucideIcons.user, size: 20),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Veuillez entrer votre email';
-                    }
-                    if (!value.contains('@')) {
-                      return 'Email invalide';
+                      return 'Veuillez entrer votre pseudo';
                     }
                     return null;
                   },
