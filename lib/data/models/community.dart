@@ -1,59 +1,7 @@
-import 'user.dart';
-
-class Community {
-  final String id;
-  final String name;
-  final String description;
-  final CommunityType type;
-  final String? coverImageUrl;
-  final String? iconUrl;
-  final int memberCount;
-  final DateTime createdAt;
-  final User creator;
-  final CommunityCategory category;
-  final String? rules;
-  final String? parentCommunityId;
-  final List<String>? subcommunityIds;
-
-  Community({
-    required this.id,
-    required this.name,
-    required this.description,
-    required this.type,
-    this.coverImageUrl,
-    this.iconUrl,
-    required this.memberCount,
-    required this.createdAt,
-    required this.creator,
-    required this.category,
-    this.rules,
-    this.parentCommunityId,
-    this.subcommunityIds,
-  });
-
-  bool get isSubcommunity => parentCommunityId != null;
-  bool get hasSubcommunities =>
-      subcommunityIds != null && subcommunityIds!.isNotEmpty;
-
-  // Helper for UI
-  String? get imageUrl => iconUrl;
-}
-
 enum CommunityType {
   public,
-  private,
-}
+  private;
 
-enum CommunityCategory {
-  academic,
-  social,
-  sports,
-  culture,
-  technology,
-  other,
-}
-
-extension CommunityTypeExtension on CommunityType {
   String get displayName {
     switch (this) {
       case CommunityType.public:
@@ -64,7 +12,14 @@ extension CommunityTypeExtension on CommunityType {
   }
 }
 
-extension CommunityCategoryExtension on CommunityCategory {
+enum CommunityCategory {
+  academic,
+  social,
+  sports,
+  culture,
+  technology,
+  other;
+
   String get displayName {
     switch (this) {
       case CommunityCategory.academic:
@@ -72,7 +27,7 @@ extension CommunityCategoryExtension on CommunityCategory {
       case CommunityCategory.social:
         return 'Social';
       case CommunityCategory.sports:
-        return 'Sport';
+        return 'Sports';
       case CommunityCategory.culture:
         return 'Culture';
       case CommunityCategory.technology:
@@ -83,33 +38,87 @@ extension CommunityCategoryExtension on CommunityCategory {
   }
 }
 
-class CommunityMember {
-  final User user;
-  final CommunityRole role;
-  final DateTime joinedAt;
+class CommunityCreator {
+  final String id;
+  final String pseudo;
+  final String? avatarUrl;
 
-  CommunityMember({
-    required this.user,
-    required this.role,
-    required this.joinedAt,
+  CommunityCreator({
+    required this.id,
+    required this.pseudo,
+    this.avatarUrl,
   });
+
+  factory CommunityCreator.fromJson(Map<String, dynamic> json) {
+    return CommunityCreator(
+      id: json['id'],
+      pseudo: json['pseudo'],
+      avatarUrl: json['avatarUrl'],
+    );
+  }
+
+  String get fullName => pseudo; // Fallback for UI that expects fullName
 }
 
-enum CommunityRole {
-  admin,
-  moderator,
-  member,
-}
+class Community {
+  final String id;
+  final String name;
+  final String description;
+  final CommunityType type;
+  final CommunityCategory category;
+  final String? iconUrl;
+  final String? coverImageUrl;
+  final int memberCount;
+  final CommunityCreator creator;
+  final DateTime createdAt;
+  final bool isMember;
+  final String? rules;
+  final String? parentCommunityId;
+  final List<String>? subcommunityIds;
 
-extension CommunityRoleExtension on CommunityRole {
-  String get displayName {
-    switch (this) {
-      case CommunityRole.admin:
-        return 'Administrateur';
-      case CommunityRole.moderator:
-        return 'Modérateur';
-      case CommunityRole.member:
-        return 'Membre';
-    }
+  Community({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.type,
+    required this.category,
+    this.iconUrl,
+    this.coverImageUrl,
+    this.memberCount = 0,
+    required this.creator,
+    required this.createdAt,
+    this.isMember = false,
+    this.rules,
+    this.parentCommunityId,
+    this.subcommunityIds,
+  });
+
+  bool get hasSubcommunities =>
+      subcommunityIds != null && subcommunityIds!.isNotEmpty;
+
+  factory Community.fromJson(Map<String, dynamic> json) {
+    return Community(
+      id: json['id'],
+      name: json['name'],
+      description: json['description'],
+      type: CommunityType.values.firstWhere(
+        (e) => e.name == json['type'],
+        orElse: () => CommunityType.public,
+      ),
+      category: CommunityCategory.values.firstWhere(
+        (e) => e.name == json['category'],
+        orElse: () => CommunityCategory.other,
+      ),
+      iconUrl: json['iconUrl'],
+      coverImageUrl: json['coverImageUrl'],
+      memberCount: json['memberCount'] ?? 0,
+      creator: CommunityCreator.fromJson(
+          json['creator'] ?? {'id': '', 'pseudo': 'Inconnu'}),
+      createdAt: DateTime.parse(json['createdAt']),
+      isMember: json['isMember'] ?? false,
+      rules: json['rules'],
+      parentCommunityId: json['parentCommunityId'],
+      subcommunityIds: (json['subcommunityIds'] as List?)?.cast<String>(),
+    );
   }
 }

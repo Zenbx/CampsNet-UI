@@ -5,7 +5,6 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../data/models/message.dart';
-import '../../../data/models/user.dart';
 import '../../../data/mocks/mock_data.dart'; // For currentUser mock
 
 class ConversationCard extends StatelessWidget {
@@ -20,7 +19,15 @@ class ConversationCard extends StatelessWidget {
       return '${timestamp.hour}:${timestamp.minute.toString().padLeft(2, '0')}';
     }
     if (difference.inDays < 7) {
-      return ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'][timestamp.weekday - 1];
+      return [
+        'Lun',
+        'Mar',
+        'Mer',
+        'Jeu',
+        'Ven',
+        'Sam',
+        'Dim'
+      ][timestamp.weekday - 1];
     }
     return '${timestamp.day}/${timestamp.month}/${timestamp.year % 100}';
   }
@@ -30,9 +37,11 @@ class ConversationCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
     final bool hasUnread = conversation.unreadCount > 0;
-    User? otherUser;
+    ChatParticipant? otherUser;
     if (!conversation.isGroup) {
-      otherUser = conversation.participants.firstWhere((u) => u.id != MockData.currentUser.id, orElse: () => conversation.participants.first);
+      otherUser = conversation.participants.firstWhere(
+          (u) => u.id != MockData.currentUser.id,
+          orElse: () => conversation.participants.first);
     }
 
     return ListTile(
@@ -46,11 +55,13 @@ class ConversationCard extends StatelessWidget {
             radius: 28,
             backgroundColor: Theme.of(context).dividerColor,
             child: conversation.isGroup
-              ? Icon(LucideIcons.users, size: 28, color: colorScheme.secondary)
-              : Text(
-                  otherUser!.initials,
-                  style: textTheme.titleLarge?.copyWith(color: colorScheme.secondary),
-                ),
+                ? Icon(LucideIcons.users,
+                    size: 28, color: colorScheme.secondary)
+                : Text(
+                    otherUser!.initials,
+                    style: textTheme.titleLarge
+                        ?.copyWith(color: colorScheme.secondary),
+                  ),
           ),
           if (!conversation.isGroup && otherUser != null && otherUser.isOnline)
             Positioned(
@@ -80,7 +91,8 @@ class ConversationCard extends StatelessWidget {
       subtitle: Text(
         conversation.lastMessage?.content ?? 'Pas encore de messages',
         style: textTheme.bodyMedium?.copyWith(
-          color: hasUnread ? colorScheme.onSurface : textTheme.bodyMedium?.color,
+          color:
+              hasUnread ? colorScheme.onSurface : textTheme.bodyMedium?.color,
           fontWeight: hasUnread ? FontWeight.w600 : FontWeight.normal,
         ),
         maxLines: 1,
@@ -94,7 +106,9 @@ class ConversationCard extends StatelessWidget {
             Text(
               _formatTimestamp(conversation.lastMessage!.timestamp),
               style: textTheme.bodySmall?.copyWith(
-                color: hasUnread ? colorScheme.primary : textTheme.bodySmall?.color,
+                color: hasUnread
+                    ? colorScheme.primary
+                    : textTheme.bodySmall?.color,
                 fontWeight: hasUnread ? FontWeight.w600 : FontWeight.normal,
               ),
             ),
@@ -105,12 +119,16 @@ class ConversationCard extends StatelessWidget {
                   backgroundColor: colorScheme.primary,
                   child: Text(
                     '${conversation.unreadCount}',
-                    style: AppTypography.badge(colorScheme.onPrimary).copyWith(fontSize: 12),
+                    style: AppTypography.badge(colorScheme.onPrimary)
+                        .copyWith(fontSize: 12),
                   ),
                 )
-              : (conversation.lastMessage?.status == MessageStatus.read && conversation.lastMessage?.sender.id == MockData.currentUser.id)
-                  ? Icon(LucideIcons.checkCircle2, size: 20, color: colorScheme.primary)
-                  : const SizedBox(width: 22, height: 22), // Keeps alignment
+              : (conversation.lastMessage?.status == 'read' &&
+                      conversation.lastMessage?.senderId ==
+                          MockData.currentUser.id)
+                  ? Icon(LucideIcons.checkCircle2,
+                      size: 20, color: colorScheme.primary)
+                  : const SizedBox(width: 22, height: 22),
         ],
       ),
       onTap: () {

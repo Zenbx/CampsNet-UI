@@ -4,16 +4,25 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'core/theme/app_theme.dart';
 import 'core/router/app_router.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+import 'core/services/storage_service.dart';
+
 void main() async {
   // Ensure that widgets are initialized before running the app
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize locale data for date formatting
   await initializeDateFormatting('fr_FR', null);
-  
+
+  // Initialize SharedPreferences
+  final prefs = await SharedPreferences.getInstance();
+
   runApp(
-    const ProviderScope(
-      child: CampusNetApp(),
+    ProviderScope(
+      overrides: [
+        storageServiceProvider.overrideWithValue(StorageService(prefs)),
+      ],
+      child: const CampusNetApp(),
     ),
   );
 }
@@ -30,12 +39,12 @@ class CampusNetApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'CampusNet',
       debugShowCheckedModeBanner: false,
-      
+
       // Provide the themes
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: themeMode,
-      
+
       routerConfig: router,
     );
   }

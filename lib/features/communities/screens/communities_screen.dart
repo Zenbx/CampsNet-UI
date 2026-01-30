@@ -263,13 +263,13 @@ class _CommunitiesScreenState extends State<CommunitiesScreen> {
                     ? AppColors.surfaceElevatedDark
                     : AppColors.surfaceElevatedLight,
                 shape: BoxShape.circle,
-                image: community.imageUrl != null
+                image: community.iconUrl != null
                     ? DecorationImage(
-                        image: NetworkImage(community.imageUrl!),
+                        image: NetworkImage(community.iconUrl!),
                         fit: BoxFit.cover)
                     : null,
               ),
-              child: community.imageUrl == null
+              child: community.iconUrl == null
                   ? Icon(LucideIcons.users,
                       color: isDark
                           ? AppColors.textSecondaryDark

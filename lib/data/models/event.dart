@@ -1,58 +1,11 @@
-import 'user.dart';
-
-class Event {
-  final String id;
-  final String title;
-  final String description;
-  final DateTime startTime;
-  final DateTime endTime;
-  final String location;
-  final User organizer;
-  final EventCategory category;
-  final String? coverImageUrl;
-  final int participantCount;
-  final int? maxCapacity;
-  final bool isPrivate;
-  final EventStatus status;
-  final double? averageRating;
-
-  Event({
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.startTime,
-    required this.endTime,
-    required this.location,
-    required this.organizer,
-    required this.category,
-    this.coverImageUrl,
-    this.participantCount = 0,
-    this.maxCapacity,
-    this.isPrivate = false,
-    required this.status,
-    this.averageRating,
-  });
-
-  bool get isFull => maxCapacity != null && participantCount >= maxCapacity!;
-}
-
 enum EventCategory {
   academic,
   social,
   sports,
   culture,
   technology,
-  other,
-}
+  other;
 
-enum EventStatus {
-  upcoming,
-  ongoing,
-  completed,
-  cancelled,
-}
-
-extension EventCategoryExtension on EventCategory {
   String get displayName {
     switch (this) {
       case EventCategory.academic:
@@ -60,7 +13,7 @@ extension EventCategoryExtension on EventCategory {
       case EventCategory.social:
         return 'Social';
       case EventCategory.sports:
-        return 'Sport';
+        return 'Sports';
       case EventCategory.culture:
         return 'Culture';
       case EventCategory.technology:
@@ -71,7 +24,12 @@ extension EventCategoryExtension on EventCategory {
   }
 }
 
-extension EventStatusExtension on EventStatus {
+enum EventStatus {
+  upcoming,
+  ongoing,
+  completed,
+  cancelled;
+
   String get displayName {
     switch (this) {
       case EventStatus.upcoming:
@@ -86,20 +44,73 @@ extension EventStatusExtension on EventStatus {
   }
 }
 
-class EventFeedback {
+class Event {
   final String id;
-  final User user;
-  final Event event;
-  final int rating;
-  final String? comment;
-  final DateTime createdAt;
+  final String title;
+  final String description;
+  final DateTime startTime;
+  final DateTime endTime;
+  final String location;
+  final String organizerId;
+  final String? organizerPseudo;
+  final String? organizerAvatar;
+  final EventCategory category;
+  final String? coverImageUrl;
+  final int participantCount;
+  final int? maxCapacity;
+  final bool isPrivate;
+  final EventStatus status;
+  final double? averageRating;
+  final bool isRegistered;
 
-  EventFeedback({
+  Event({
     required this.id,
-    required this.user,
-    required this.event,
-    required this.rating,
-    this.comment,
-    required this.createdAt,
+    required this.title,
+    required this.description,
+    required this.startTime,
+    required this.endTime,
+    required this.location,
+    required this.organizerId,
+    this.organizerPseudo,
+    this.organizerAvatar,
+    required this.category,
+    this.coverImageUrl,
+    this.participantCount = 0,
+    this.maxCapacity,
+    this.isPrivate = false,
+    required this.status,
+    this.averageRating,
+    this.isRegistered = false,
   });
+
+  bool get isFull => maxCapacity != null && participantCount >= maxCapacity!;
+
+  factory Event.fromJson(Map<String, dynamic> json) {
+    final organizer = json['organizer'];
+    return Event(
+      id: json['id'],
+      title: json['title'],
+      description: json['description'],
+      startTime: DateTime.parse(json['startTime']),
+      endTime: DateTime.parse(json['endTime']),
+      location: json['location'],
+      organizerId: organizer != null ? organizer['id'] : '',
+      organizerPseudo: organizer != null ? organizer['pseudo'] : null,
+      organizerAvatar: organizer != null ? organizer['avatarUrl'] : null,
+      category: EventCategory.values.firstWhere(
+        (e) => e.name == json['category'],
+        orElse: () => EventCategory.other,
+      ),
+      coverImageUrl: json['coverImageUrl'],
+      participantCount: json['participantCount'] ?? 0,
+      maxCapacity: json['maxCapacity'],
+      isPrivate: json['isPrivate'] ?? false,
+      status: EventStatus.values.firstWhere(
+        (e) => e.name == json['status'],
+        orElse: () => EventStatus.upcoming,
+      ),
+      averageRating: json['averageRating']?.toDouble(),
+      isRegistered: json['isRegistered'] ?? false,
+    );
+  }
 }

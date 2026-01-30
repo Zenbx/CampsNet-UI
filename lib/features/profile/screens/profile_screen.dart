@@ -15,15 +15,19 @@ class ProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = MockData.currentUser;
-    final myPosts = MockData.posts.where((p) => p.author.id == user.id).toList();
+    final myPosts =
+        MockData.posts.where((p) => p.author.id == user.id).toList();
     // Mock: user is a member of the first 4 communities
-    final myCommunities = MockData.communities.take(4).toList(); 
-    final myEvents = MockData.events.where((e) => e.organizer.id == user.id).toList();
+    final myCommunities = MockData.communities.take(4).toList();
+    final myEvents =
+        MockData.events.where((e) => e.organizerId == user.id).toList();
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(user.email, style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+        title: Text(user.pseudo,
+            style:
+                textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
         actions: [
           IconButton(
             icon: const Icon(LucideIcons.settings),
@@ -37,7 +41,8 @@ class ProfileScreen extends ConsumerWidget {
           headerSliverBuilder: (context, innerBoxIsScrolled) {
             return [
               SliverToBoxAdapter(
-                child: _buildProfileHeader(context, user, myPosts.length, myEvents.length, myCommunities.length),
+                child: _buildProfileHeader(context, user, myPosts.length,
+                    myEvents.length, myCommunities.length),
               )
             ];
           },
@@ -47,7 +52,8 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildProfileHeader(BuildContext context, User user, int postCount, int eventCount, int communityCount) {
+  Widget _buildProfileHeader(BuildContext context, User user, int postCount,
+      int eventCount, int communityCount) {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -70,16 +76,21 @@ class ProfileScreen extends ConsumerWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    _buildStatColumn(context, count: '$postCount', label: 'Publications'),
-                    _buildStatColumn(context, count: '$eventCount', label: 'Évènements'),
-                    _buildStatColumn(context, count: '$communityCount', label: 'Communautés'),
+                    _buildStatColumn(context,
+                        count: '$postCount', label: 'Publications'),
+                    _buildStatColumn(context,
+                        count: '$eventCount', label: 'Évènements'),
+                    _buildStatColumn(context,
+                        count: '$communityCount', label: 'Communautés'),
                   ],
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(user.fullName, style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+          Text(user.fullName,
+              style:
+                  textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
           if (user.bio != null) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(user.bio!, style: textTheme.bodyMedium),
@@ -101,12 +112,14 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildStatColumn(BuildContext context, {required String count, required String label}) {
+  Widget _buildStatColumn(BuildContext context,
+      {required String count, required String label}) {
     final textTheme = Theme.of(context).textTheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(count, style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+        Text(count,
+            style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
         Text(label, style: textTheme.bodySmall),
       ],
     );
@@ -125,7 +138,8 @@ class ProfileScreen extends ConsumerWidget {
           child: TabBarView(
             children: [
               _buildPostsGrid(posts, context),
-              const Center(child: Text('Publications où vous êtes identifié(e)')),
+              const Center(
+                  child: Text('Publications où vous êtes identifié(e)')),
             ],
           ),
         ),
@@ -150,7 +164,11 @@ class ProfileScreen extends ConsumerWidget {
           return Container(
             color: Theme.of(context).dividerColor,
             padding: AppSpacing.paddingSM,
-            child: Center(child: Text(post.content, style: Theme.of(context).textTheme.bodySmall, maxLines: 3, overflow: TextOverflow.ellipsis)),
+            child: Center(
+                child: Text(post.content,
+                    style: Theme.of(context).textTheme.bodySmall,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis)),
           );
         }
         return Image.network(

@@ -2,7 +2,7 @@ class User {
   final String id;
   final String firstName;
   final String lastName;
-  final String email;
+  final String pseudo;
   final UserRole role;
   final String? avatarUrl;
   final String? bio;
@@ -14,7 +14,7 @@ class User {
     required this.id,
     required this.firstName,
     required this.lastName,
-    required this.email,
+    required this.pseudo,
     required this.role,
     this.avatarUrl,
     this.bio,
@@ -25,6 +25,39 @@ class User {
 
   String get fullName => '$firstName $lastName';
   String get initials => '${firstName[0]}${lastName[0]}'.toUpperCase();
+
+  factory User.fromJson(Map<String, dynamic> json) {
+    return User(
+      id: json['id'],
+      firstName: json['firstName'],
+      lastName: json['lastName'],
+      pseudo: json['pseudo'],
+      role: UserRole.values.firstWhere(
+        (e) => e.name == json['role'],
+        orElse: () => UserRole.student,
+      ),
+      avatarUrl: json['avatarUrl'],
+      bio: json['bio'],
+      coverImageUrl: json['coverImageUrl'],
+      joinedAt: DateTime.parse(json['joinedAt']),
+      isOnline: json['isOnline'] ?? false,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'firstName': firstName,
+      'lastName': lastName,
+      'pseudo': pseudo,
+      'role': role.name,
+      'avatarUrl': avatarUrl,
+      'bio': bio,
+      'coverImageUrl': coverImageUrl,
+      'joinedAt': joinedAt.toIso8601String(),
+      'isOnline': isOnline,
+    };
+  }
 }
 
 enum UserRole {

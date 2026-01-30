@@ -16,7 +16,7 @@ class MockData {
     id: 'user_1',
     firstName: 'Jeff',
     lastName: 'Belekotan',
-    email: 'jeff.dev', // Pseudo
+    pseudo: 'jeff.dev',
     role: UserRole.student,
     bio: 'Étudiant en informatique passionnée par le développement mobile',
     joinedAt: DateTime.now().subtract(const Duration(days: 365)),
@@ -29,7 +29,7 @@ class MockData {
       id: 'user_2',
       firstName: 'Savio',
       lastName: 'Tsafack',
-      email: 'savio.ts', // Pseudo
+      pseudo: 'savio.ts',
       role: UserRole.student,
       bio: 'Passionné de sport et de technologie',
       joinedAt: DateTime.now().subtract(const Duration(days: 300)),
@@ -39,7 +39,7 @@ class MockData {
       id: 'user_3',
       firstName: 'Maniche',
       lastName: 'Simo',
-      email: 'maniche.math', // Pseudo
+      pseudo: 'maniche.math',
       role: UserRole.teacher,
       bio: 'Professeure de mathématiques',
       joinedAt: DateTime.now().subtract(const Duration(days: 800)),
@@ -49,7 +49,7 @@ class MockData {
       id: 'user_4',
       firstName: 'Pio',
       lastName: 'Sountsa',
-      email: 'pio.design', // Pseudo
+      pseudo: 'pio.design',
       role: UserRole.student,
       bio: 'Étudiant en design graphique',
       joinedAt: DateTime.now().subtract(const Duration(days: 200)),
@@ -59,7 +59,7 @@ class MockData {
       id: 'user_5',
       firstName: 'Cynthia',
       lastName: 'Cynthia',
-      email: 'cynthia.admin', // Pseudo
+      pseudo: 'cynthia.admin',
       role: UserRole.admin,
       bio: 'Responsable de la vie étudiante',
       joinedAt: DateTime.now().subtract(const Duration(days: 1200)),
@@ -69,7 +69,7 @@ class MockData {
       id: 'user_6',
       firstName: 'Dr Juslin',
       lastName: 'Kutche',
-      email: 'juslin.music', // Pseudo
+      pseudo: 'juslin.music',
       role: UserRole.student,
       bio: 'Passionné de musique et de culture',
       joinedAt: DateTime.now().subtract(const Duration(days: 150)),
@@ -79,7 +79,7 @@ class MockData {
       id: 'user_7',
       firstName: 'Marcelle',
       lastName: 'Pierre',
-      email: 'marcelle.lit', // Pseudo
+      pseudo: 'marcelle.lit',
       role: UserRole.teacher,
       bio: 'Enseignante en littérature',
       joinedAt: DateTime.now().subtract(const Duration(days: 900)),
@@ -100,7 +100,7 @@ class MockData {
       type: CommunityType.public,
       memberCount: 450,
       createdAt: DateTime.now().subtract(const Duration(days: 800)),
-      creator: users[2],
+      creator: CommunityCreator(id: users[2].id, pseudo: users[2].pseudo),
       category: CommunityCategory.academic,
       rules:
           'Communauté officielle du département - Respectez le code de conduite académique',
@@ -114,7 +114,7 @@ class MockData {
       type: CommunityType.public,
       memberCount: 120,
       createdAt: DateTime.now().subtract(const Duration(days: 700)),
-      creator: users[2],
+      creator: CommunityCreator(id: users[2].id, pseudo: users[2].pseudo),
       category: CommunityCategory.academic,
       parentCommunityId: 'comm_0',
     ),
@@ -125,7 +125,7 @@ class MockData {
       type: CommunityType.public,
       memberCount: 156,
       createdAt: DateTime.now().subtract(const Duration(days: 700)),
-      creator: users[2],
+      creator: CommunityCreator(id: users[2].id, pseudo: users[2].pseudo),
       category: CommunityCategory.academic,
       parentCommunityId: 'comm_0',
     ),
@@ -136,7 +136,7 @@ class MockData {
       type: CommunityType.public,
       memberCount: 174,
       createdAt: DateTime.now().subtract(const Duration(days: 700)),
-      creator: users[2],
+      creator: CommunityCreator(id: users[2].id, pseudo: users[2].pseudo),
       category: CommunityCategory.academic,
       parentCommunityId: 'comm_0',
     ),
@@ -147,7 +147,7 @@ class MockData {
       type: CommunityType.public,
       memberCount: 156,
       createdAt: DateTime.now().subtract(const Duration(days: 400)),
-      creator: users[2],
+      creator: CommunityCreator(id: users[2].id, pseudo: users[2].pseudo),
       category: CommunityCategory.academic,
       rules: 'Respectez vos camarades et partagez vos connaissances',
     ),
@@ -158,7 +158,7 @@ class MockData {
       type: CommunityType.public,
       memberCount: 89,
       createdAt: DateTime.now().subtract(const Duration(days: 600)),
-      creator: users[1],
+      creator: CommunityCreator(id: users[1].id, pseudo: users[1].pseudo),
       category: CommunityCategory.sports,
     ),
     Community(
@@ -168,7 +168,7 @@ class MockData {
       type: CommunityType.public,
       memberCount: 42,
       createdAt: DateTime.now().subtract(const Duration(days: 1000)),
-      creator: users[4],
+      creator: CommunityCreator(id: users[4].id, pseudo: users[4].pseudo),
       category: CommunityCategory.social,
       rules: 'Communauté officielle - Soyez respectueux',
     ),
@@ -179,7 +179,7 @@ class MockData {
       type: CommunityType.private,
       memberCount: 23,
       createdAt: DateTime.now().subtract(const Duration(days: 180)),
-      creator: currentUser,
+      creator: CommunityCreator(id: currentUser.id, pseudo: currentUser.pseudo),
       category: CommunityCategory.technology,
     ),
     Community(
@@ -189,7 +189,7 @@ class MockData {
       type: CommunityType.public,
       memberCount: 67,
       createdAt: DateTime.now().subtract(const Duration(days: 250)),
-      creator: users[3],
+      creator: CommunityCreator(id: users[3].id, pseudo: users[3].pseudo),
       category: CommunityCategory.culture,
     ),
     Community(
@@ -199,7 +199,7 @@ class MockData {
       type: CommunityType.public,
       memberCount: 134,
       createdAt: DateTime.now().subtract(const Duration(days: 500)),
-      creator: users[2],
+      creator: CommunityCreator(id: users[2].id, pseudo: users[2].pseudo),
       category: CommunityCategory.academic,
     ),
   ];
@@ -329,10 +329,14 @@ class MockData {
       id: 'conv_1',
       name: 'Thomas Disney',
       isGroup: false,
-      participants: [currentUser, users[1]],
+      participants: [
+        ChatParticipant.fromUser(currentUser),
+        ChatParticipant.fromUser(users[1])
+      ],
       lastMessage: Message(
         id: 'msg_1',
-        sender: users[1],
+        senderId: users[1].id,
+        senderPseudo: users[1].pseudo,
         content: 'On se voit demain pour le projet ?',
         timestamp: DateTime.now().subtract(const Duration(minutes: 15)),
       ),
@@ -342,10 +346,16 @@ class MockData {
       id: 'conv_2',
       name: 'Groupe Projet Web',
       isGroup: true,
-      participants: [currentUser, users[1], users[3], users[5]],
+      participants: [
+        ChatParticipant.fromUser(currentUser),
+        ChatParticipant.fromUser(users[1]),
+        ChatParticipant.fromUser(users[3]),
+        ChatParticipant.fromUser(users[5])
+      ],
       lastMessage: Message(
         id: 'msg_2',
-        sender: users[3],
+        senderId: users[3].id,
+        senderPseudo: users[3].pseudo,
         content: 'J\'ai terminé la partie CSS',
         timestamp: DateTime.now().subtract(const Duration(hours: 1)),
       ),
@@ -356,10 +366,14 @@ class MockData {
       id: 'conv_3',
       name: 'Marcelle Pierre',
       isGroup: false,
-      participants: [currentUser, users[2]],
+      participants: [
+        ChatParticipant.fromUser(currentUser),
+        ChatParticipant.fromUser(users[2])
+      ],
       lastMessage: Message(
         id: 'msg_3',
-        sender: currentUser,
+        senderId: currentUser.id,
+        senderPseudo: currentUser.pseudo,
         content: 'Merci pour les explications !',
         timestamp: DateTime.now().subtract(const Duration(hours: 3)),
       ),
@@ -369,10 +383,14 @@ class MockData {
       id: 'conv_4',
       name: 'Pio Sountsa',
       isGroup: false,
-      participants: [currentUser, users[3]],
+      participants: [
+        ChatParticipant.fromUser(currentUser),
+        ChatParticipant.fromUser(users[3])
+      ],
       lastMessage: Message(
         id: 'msg_4',
-        sender: users[3],
+        senderId: users[3].id,
+        senderPseudo: users[3].pseudo,
         content: 'Tu as vu les nouvelles photos ?',
         timestamp: DateTime.now().subtract(const Duration(hours: 8)),
       ),
@@ -382,10 +400,16 @@ class MockData {
       id: 'conv_5',
       name: 'BDE - Équipe Orga',
       isGroup: true,
-      participants: [currentUser, users[4], users[1], users[5]],
+      participants: [
+        ChatParticipant.fromUser(currentUser),
+        ChatParticipant.fromUser(users[4]),
+        ChatParticipant.fromUser(users[1]),
+        ChatParticipant.fromUser(users[5])
+      ],
       lastMessage: Message(
         id: 'msg_5',
-        sender: users[4],
+        senderId: users[4].id,
+        senderPseudo: users[4].pseudo,
         content: 'Réunion demain à 14h',
         timestamp: DateTime.now().subtract(const Duration(days: 1)),
       ),
@@ -397,21 +421,20 @@ class MockData {
   static List<Message> getMessagesForConversation(String conversationId) {
     final conv = conversations.firstWhere((c) => c.id == conversationId,
         orElse: () => conversations.first);
-    final other = conv.participants
-        .firstWhere((u) => u.id != currentUser.id, orElse: () => currentUser);
+    final other = conv.participants.firstWhere((u) => u.id != currentUser.id,
+        orElse: () => conv.participants.first);
     final now = DateTime.now();
     // generate 6 messages alternating
     return List.generate(6, (i) {
       final isMe = i % 2 == 0;
       return Message(
         id: 'msg_${conversationId}_$i',
-        sender: isMe ? currentUser : other,
+        senderId: isMe ? currentUser.id : other.id,
+        senderPseudo: isMe ? currentUser.pseudo : other.pseudo,
         content: isMe
             ? 'Message mock ${i + 1} de moi'
-            : 'Réponse mock ${i + 1} de ${other.firstName}',
+            : 'Réponse mock ${i + 1} de ${other.pseudo}',
         timestamp: now.subtract(Duration(minutes: (i + 1) * 7)),
-        type: MessageType.text,
-        status: isMe ? MessageStatus.read : MessageStatus.delivered,
       );
     }).reversed.toList();
   }
@@ -428,7 +451,8 @@ class MockData {
       startTime: DateTime.now().add(const Duration(days: 5, hours: 20)),
       endTime: DateTime.now().add(const Duration(days: 6, hours: 2)),
       location: 'Salle des fêtes - Campus Principal',
-      organizer: users[4],
+      organizerId: users[4].id,
+      organizerPseudo: users[4].pseudo,
       category: EventCategory.social,
       participantCount: 234,
       maxCapacity: 300,
@@ -442,7 +466,8 @@ class MockData {
       startTime: DateTime.now().add(const Duration(days: 2, hours: 14)),
       endTime: DateTime.now().add(const Duration(days: 2, hours: 18)),
       location: 'Terrain de sport',
-      organizer: users[1],
+      organizerId: users[1].id,
+      organizerPseudo: users[1].pseudo,
       category: EventCategory.sports,
       participantCount: 56,
       maxCapacity: 70,
@@ -456,7 +481,8 @@ class MockData {
       startTime: DateTime.now().add(const Duration(days: 10, hours: 10)),
       endTime: DateTime.now().add(const Duration(days: 10, hours: 12)),
       location: 'Amphithéâtre A',
-      organizer: users[2],
+      organizerId: users[2].id,
+      organizerPseudo: users[2].pseudo,
       category: EventCategory.academic,
       participantCount: 89,
       maxCapacity: 150,
@@ -470,7 +496,8 @@ class MockData {
       startTime: DateTime.now().add(const Duration(days: 7, hours: 15)),
       endTime: DateTime.now().add(const Duration(days: 7, hours: 18)),
       location: 'Studio Photo - Bâtiment C',
-      organizer: users[3],
+      organizerId: users[3].id,
+      organizerPseudo: users[3].pseudo,
       category: EventCategory.culture,
       participantCount: 15,
       maxCapacity: 20,
@@ -484,7 +511,8 @@ class MockData {
       startTime: DateTime.now().add(const Duration(days: 15)),
       endTime: DateTime.now().add(const Duration(days: 17)),
       location: 'Salle Informatique - Bâtiment B',
-      organizer: currentUser,
+      organizerId: currentUser.id,
+      organizerPseudo: currentUser.pseudo,
       category: EventCategory.technology,
       participantCount: 42,
       maxCapacity: 60,
@@ -498,7 +526,8 @@ class MockData {
       startTime: DateTime.now().subtract(const Duration(days: 5)),
       endTime: DateTime.now().subtract(const Duration(days: 5, hours: -8)),
       location: 'Campus Principal',
-      organizer: users[4],
+      organizerId: users[4].id,
+      organizerPseudo: users[4].pseudo,
       category: EventCategory.other,
       participantCount: 312,
       status: EventStatus.completed,

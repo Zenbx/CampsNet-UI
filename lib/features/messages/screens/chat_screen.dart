@@ -97,8 +97,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           size: 18, color: AppColors.amberSignature)
                       : Text(
                           conversation.participants
-                              .firstWhere((u) => u.id != 'user_1',
-                                  orElse: () => MockData.currentUser)
+                              .firstWhere(
+                                  (u) => u.id != MockData.currentUser.id,
+                                  orElse: () => conversation.participants.first)
                               .initials,
                           style: textTheme.titleSmall
                               ?.copyWith(color: AppColors.amberSignature),
@@ -172,7 +173,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 itemCount: messages.length,
                 itemBuilder: (context, index) {
                   final msg = messages[index];
-                  final isMe = msg.sender.id == MockData.currentUser.id;
+                  final isMe = msg.senderId == MockData.currentUser.id;
                   final showSenderName = !isMe && conversation.isGroup;
 
                   bool showDateSeparator = false;
@@ -388,7 +389,7 @@ class _MessageBubble extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Text(
-                  message.sender.fullName,
+                  message.senderPseudo ?? 'Utilisateur',
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -427,7 +428,7 @@ class _MessageBubble extends StatelessWidget {
                 if (isMe) ...[
                   const SizedBox(width: 4),
                   Icon(
-                    message.status == MessageStatus.read
+                    message.status == 'read'
                         ? LucideIcons.checkCheck
                         : LucideIcons.check,
                     size: 12,
